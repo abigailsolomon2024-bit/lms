@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LearnHub | Notifications</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav class="dashboard-nav">
+
+        <div class="logo">
+            🎓 LearnHub
+        </div>
+
+        <div class="nav-links">
+
+            <a href="student-dashboard.html">
+                Dashboard
+            </a>
+
+            <a href="courses.html">
+                Courses
+            </a>
+
+            <a href="my-learning.html">
+                My Learning
+            </a>
+
+            <a href="certificates.html">
+                Certificates
+            </a>
+
+            <a href="profile.html">
+                Profile
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- NOTIFICATIONS -->
+
+    <main class="notifications-container">
+
+        <div class="notifications-header">
+
+            <div>
+
+                <h1>
+                    Notifications
+                </h1>
+
+                <p>
+                    Stay updated with your learning activities.
+                </p>
+
+            </div>
+
+            <button
+                id="markAllRead"
+                class="mark-read-button"
+            >
+                Mark all as read
+            </button>
+
+        </div>
+
+
+        <section class="notifications-card">
+
+            <div
+                id="notificationsList"
+                class="notifications-list"
+            ></div>
+
+
+            <div
+                id="notificationsEmpty"
+                class="notifications-empty"
+            >
+
+                <div class="empty-icon">
+                    🔔
+                </div>
+
+                <h3>
+                    You're all caught up
+                </h3>
+
+                <p>
+                    You don't have any new notifications.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="app.js"></script>
+
+    <script>
+
+        const notifications = [
+
+            {
+                id: 1,
+                icon: "🎓",
+                title: "Welcome to LearnHub!",
+                message:
+                    "Start exploring your courses and build valuable skills.",
+                time: "Today",
+                read: false
+            },
+
+            {
+                id: 2,
+                icon: "📚",
+                title: "Continue Learning",
+                message:
+                    "You have unfinished lessons waiting for you.",
+                time: "Today",
+                read: false
+            },
+
+            {
+                id: 3,
+                icon: "🏆",
+                title: "Keep Going!",
+                message:
+                    "You're making progress. Keep learning to complete your courses.",
+                time: "Yesterday",
+                read: true
+            },
+
+            {
+                id: 4,
+                icon: "💡",
+                title: "Learning Tip",
+                message:
+                    "Set aside a few minutes each day to stay consistent with your learning.",
+                time: "2 days ago",
+                read: true
+            }
+
+        ];
+
+
+        const list =
+            document.getElementById(
+                "notificationsList"
+            );
+
+        const empty =
+            document.getElementById(
+                "notificationsEmpty"
+            );
+
+
+        function displayNotifications() {
+
+            list.innerHTML = "";
+
+            const unread =
+                notifications.filter(
+                    notification =>
+                        !notification.read
+                );
+
+
+            if (notifications.length === 0) {
+
+                empty.style.display = "block";
+
+                return;
+
+            }
+
+
+            empty.style.display = "none";
+
+
+            notifications.forEach(
+                notification => {
+
+                    const item =
+                        document.createElement(
+                            "div"
+                        );
+
+                    item.className =
+                        "notification-item" +
+                        (
+                            notification.read
+                                ? " read"
+                                : ""
+                        );
+
+
+                    item.innerHTML = `
+
+                        <div class="notification-icon">
+
+                            ${notification.icon}
+
+                        </div>
+
+
+                        <div class="notification-content">
+
+                            <h3>
+                                ${notification.title}
+                            </h3>
+
+                            <p>
+                                ${notification.message}
+                            </p>
+
+                            <span>
+                                ${notification.time}
+                            </span>
+
+                        </div>
+
+
+                        ${
+                            !notification.read
+                                ? `
+                                <span class="unread-dot"></span>
+                                `
+                                : ""
+                        }
+
+                    `;
+
+
+                    item.addEventListener(
+                        "click",
+                        function () {
+
+                            notification.read = true;
+
+                            displayNotifications();
+
+                        }
+                    );
+
+
+                    list.appendChild(item);
+
+                }
+            );
+
+        }
+
+
+        document.getElementById(
+            "markAllRead"
+        ).addEventListener(
+            "click",
+            function () {
+
+                notifications.forEach(
+                    notification => {
+
+                        notification.read = true;
+
+                    }
+                );
+
+                displayNotifications();
+
+            }
+        );
+
+
+        displayNotifications();
+
+    </script>
+
+
+</body>
+
+</html>

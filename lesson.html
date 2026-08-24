@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>LearnHub | Lesson</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .lesson-container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .lesson-header {
+            background: #2563eb;
+            color: white;
+            padding: 35px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .lesson-header h1 {
+            margin: 10px 0;
+            font-size: 32px;
+        }
+
+        .lesson-header p {
+            margin: 6px 0;
+        }
+
+        .lesson-material {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 30px;
+            border-radius: 15px;
+            line-height: 1.8;
+        }
+
+        .lesson-material h3 {
+            color: #1e293b;
+        }
+
+        .lesson-material p {
+            color: #475569;
+        }
+
+        .lesson-quiz {
+            margin-top: 30px;
+            padding: 30px;
+            background: #eff6ff;
+            border-radius: 15px;
+        }
+
+        .lesson-quiz h2 {
+            margin-top: 0;
+        }
+
+        .quiz-question {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+
+        .quiz-question strong {
+            display: block;
+            line-height: 1.6;
+        }
+
+        .quiz-option {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 12px 0;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 6px;
+            line-height: 1.5;
+        }
+
+        .quiz-option:hover {
+            background: #f1f5f9;
+        }
+
+        .quiz-option input {
+            margin-top: 5px;
+            flex-shrink: 0;
+        }
+
+        .quiz-option span {
+            display: block;
+            word-break: break-word;
+        }
+
+        .lesson-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .lesson-btn {
+            padding: 13px 22px;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .lesson-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .previous-btn {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+
+        .complete-btn {
+            background: #16a34a;
+            color: white;
+        }
+
+        .next-btn {
+            background: #2563eb;
+            color: white;
+        }
+
+        .quiz-submit {
+            background: #2563eb;
+            color: white;
+        }
+
+        .quiz-result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #dcfce7;
+            color: #166534;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .error {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .error a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 22px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            🎓 LearnHub
+        </div>
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="index.html">
+                    Home
+                </a>
+            </li>
+
+            <li>
+                <a href="courses.html">
+                    Courses
+                </a>
+            </li>
+
+            <li>
+                <a href="index.html#about">
+                    About
+                </a>
+            </li>
+
+        </ul>
+
+        <div class="nav-buttons">
+
+            <a href="login.html" class="login-btn">
+                Login
+            </a>
+
+            <a href="signup.html" class="signup-btn">
+                Sign Up
+            </a>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+<main id="lessonPage">
+
+    <div class="loading">
+
+        <h2>
+            Loading lesson...
+        </h2>
+
+        <p>
+            Please wait while the lesson loads.
+        </p>
+
+    </div>
+
+</main>
+
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+
+            <h3>
+                🎓 LearnHub
+            </h3>
+
+            <p>
+                Learn. Grow. Succeed.
+            </p>
+
+        </div>
+
+        <div>
+
+            <h4>
+                Quick Links
+            </h4>
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="courses.html">
+                Courses
+            </a>
+
+        </div>
+
+        <div>
+
+            <h4>
+                Account
+            </h4>
+
+            <a href="login.html">
+                Login
+            </a>
+
+            <a href="signup.html">
+                Sign Up
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>
+            © 2026 LearnHub. All rights reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<!-- =====================================================
+     COURSE DATA
+===================================================== -->
+
+<script src="courses-data.js"></script>
+
+
+<script>
+
+/* =====================================================
+   ESCAPE QUIZ OPTIONS
+   This is the main fix for options such as:
+   <h1>
+   <p>
+   <a>
+   <div>
+===================================================== */
+
+function escapeHTML(value) {
+
+    return String(value)
+
+        .replace(/&/g, "&amp;")
+
+        .replace(/</g, "&lt;")
+
+        .replace(/>/g, "&gt;")
+
+        .replace(/"/g, "&quot;")
+
+        .replace(/'/g, "&#039;");
+
+}
+
+
+/* =====================================================
+   GET COURSE AND LESSON
+===================================================== */
+
+function loadLesson() {
+
+    const page =
+        document.getElementById("lessonPage");
+
+
+    /* -------------------------------------------------
+       CHECK COURSE DATA
+    ------------------------------------------------- */
+
+    if (
+        typeof courses === "undefined" ||
+        !Array.isArray(courses)
+    ) {
+
+        page.innerHTML = `
+
+            <div class="error">
+
+                <h2>
+                    Course data could not be loaded.
+                </h2>
+
+                <p>
+                    Please make sure courses-data.js
+                    is in the same folder as lesson.html.
+                </p>
+
+                <a href="courses.html">
+                    ← Back to Courses
+                </a>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    /* -------------------------------------------------
+       GET URL PARAMETERS
+    ------------------------------------------------- */
+
+    const params =
+        new URLSearchParams(
+            window.location.search
+        );
+
+
+    let courseId =
+        params.get("courseId");
+
+
+    let lessonId =
+        params.get("lessonId");
+
+
+    if (!courseId) {
+
+        courseId =
+            params.get("course");
+
+    }
+
+
+    if (!lessonId) {
+
+        lessonId =
+            params.get("lesson");
+
+    }
+
+
+    /*
+       If someone opens lesson.html directly,
+       use Course 1 Lesson 1.
+    */
+
+    if (!courseId) {
+
+        courseId = "1";
+
+    }
+
+
+    if (!lessonId) {
+
+        lessonId = "1";
+
+    }
+
+
+    courseId =
+        Number(courseId);
+
+
+    lessonId =
+        Number(lessonId);
+
+
+    /* -------------------------------------------------
+       FIND COURSE
+    ------------------------------------------------- */
+
+    const course =
+        courses.find(function(item) {
+
+            return Number(item.id) ===
+                courseId;
+
+        });
+
+
+    if (!course) {
+
+        page.innerHTML = `
+
+            <div class="error">
+
+                <h2>
+                    Course not found
+                </h2>
+
+                <p>
+                    We could not find the course
+                    you selected.
+                </p>
+
+                <a href="courses.html">
+                    ← Back to Courses
+                </a>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    /* -------------------------------------------------
+       FIND LESSON
+    ------------------------------------------------- */
+
+    const lessons =
+        Array.isArray(course.lessonsData)
+            ? course.lessonsData
+            : [];
+
+
+    const lesson =
+        lessons.find(function(item) {
+
+            return Number(item.id) ===
+                lessonId;
+
+        });
+
+
+    if (!lesson) {
+
+        page.innerHTML = `
+
+            <div class="error">
+
+                <h2>
+                    Lesson not found
+                </h2>
+
+                <p>
+                    This lesson does not exist
+                    in this course.
+                </p>
+
+                <a href="coursedetails.html?id=${course.id}">
+                    ← Back to Course
+                </a>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    document.title =
+        "LearnHub | " +
+        lesson.title;
+
+
+    /* -------------------------------------------------
+       FIND LESSON POSITION
+    ------------------------------------------------- */
+
+    const currentIndex =
+        lessons.findIndex(function(item) {
+
+            return Number(item.id) ===
+                Number(lesson.id);
+
+        });
+
+
+    const previousLesson =
+        currentIndex > 0
+            ? lessons[currentIndex - 1]
+            : null;
+
+
+    const nextLesson =
+        currentIndex <
+        lessons.length - 1
+            ? lessons[currentIndex + 1]
+            : null;
+
+
+    /* =================================================
+       BUILD QUIZ
+    ================================================= */
+
+    let quizHTML = "";
+
+
+    if (
+        Array.isArray(lesson.quiz) &&
+        lesson.quiz.length > 0
+    ) {
+
+        quizHTML = `
+
+            <div class="lesson-quiz">
+
+                <h2>
+                    📝 Lesson Quiz
+                </h2>
+
+                <p>
+                    Answer all the questions below.
+                    Select one option for each question,
+                    then click <strong>Submit Quiz</strong>.
+                </p>
+
+
+                <form id="quizForm">
+
+
+                    ${
+                        lesson.quiz.map(
+                            function(question, index) {
+
+                                return `
+
+                                    <div class="quiz-question">
+
+
+                                        <strong>
+
+                                            ${index + 1}.
+                                            ${escapeHTML(
+                                                question.question
+                                            )}
+
+                                        </strong>
+
+
+                                        <div
+                                            class="quiz-options"
+                                            style="margin-top:15px;"
+                                        >
+
+
+                                            ${
+                                                Array.isArray(
+                                                    question.options
+                                                )
+
+                                                ?
+
+                                                question.options
+                                                    .map(
+                                                        function(
+                                                            option,
+                                                            optionIndex
+                                                        ) {
+
+                                                            return `
+
+                                                                <label
+                                                                    class="quiz-option"
+                                                                >
+
+                                                                    <input
+                                                                        type="radio"
+                                                                        name="q${index}"
+                                                                        value="${optionIndex}"
+                                                                    >
+
+                                                                    <span>
+                                                                        ${escapeHTML(
+                                                                            option
+                                                                        )}
+                                                                    </span>
+
+                                                                </label>
+
+                                                            `;
+
+                                                        }
+                                                    )
+                                                    .join("")
+
+                                                :
+
+                                                `<p>
+                                                    No options available.
+                                                </p>`
+                                            }
+
+
+                                        </div>
+
+
+                                    </div>
+
+                                `;
+
+                            }
+                        ).join("")
+                    }
+
+
+                    <button
+                        type="button"
+                        class="lesson-btn quiz-submit"
+                        onclick="
+                            submitQuiz(
+                                ${course.id},
+                                ${lesson.id}
+                            )
+                        "
+                    >
+
+                        Submit Quiz
+
+                    </button>
+
+
+                </form>
+
+
+                <div
+                    id="quizResult"
+                    class="quiz-result"
+                >
+                </div>
+
+
+            </div>
+
+        `;
+
+    }
+
+
+    /* =================================================
+       DISPLAY LESSON
+    ================================================= */
+
+    page.innerHTML = `
+
+        <div class="lesson-container">
+
+
+            <div class="lesson-header">
+
+                <p>
+                    📚
+                    ${escapeHTML(course.title)}
+                </p>
+
+
+                <h1>
+                    ${escapeHTML(lesson.title)}
+                </h1>
+
+
+                <p>
+                    Lesson
+                    ${currentIndex + 1}
+                    of
+                    ${lessons.length}
+                </p>
+
+            </div>
+
+
+            <div class="lesson-material">
+
+                ${
+                    lesson.material ||
+                    "<p>Lesson information is being prepared.</p>"
+                }
+
+            </div>
+
+
+            ${quizHTML}
+
+
+            <div class="lesson-buttons">
+
+
+                <!-- PREVIOUS -->
+
+                ${
+                    previousLesson
+
+                    ?
+
+                    `
+
+                        <a
+                            href="lesson.html?courseId=${course.id}&lessonId=${previousLesson.id}"
+                            class="lesson-btn previous-btn"
+                        >
+
+                            ← Previous
+
+                        </a>
+
+                    `
+
+                    :
+
+                    `
+
+                        <button
+                            class="lesson-btn previous-btn"
+                            disabled
+                        >
+
+                            ← Previous
+
+                        </button>
+
+                    `
+                }
+
+
+                <!-- COMPLETE -->
+
+                <button
+                    type="button"
+                    class="lesson-btn complete-btn"
+                    onclick="
+                        completeLesson(
+                            ${course.id},
+                            ${lesson.id}
+                        )
+                    "
+                >
+
+                    ✓ Mark Lesson as Complete
+
+                </button>
+
+
+                <!-- NEXT / FINISH -->
+
+                ${
+                    nextLesson
+
+                    ?
+
+                    `
+
+                        <a
+                            href="lesson.html?courseId=${course.id}&lessonId=${nextLesson.id}"
+                            class="lesson-btn next-btn"
+                        >
+
+                            Next →
+
+                        </a>
+
+                    `
+
+                    :
+
+                    `
+
+                        <button
+                            type="button"
+                            class="lesson-btn next-btn"
+                            onclick="
+                                finishCourse(${course.id})
+                            "
+                        >
+
+                            Finish Course →
+
+                        </button>
+
+                    `
+                }
+
+
+            </div>
+
+
+        </div>
+
+    `;
+
+}
+
+
+/* =====================================================
+   SUBMIT QUIZ
+===================================================== */
+
+function submitQuiz(
+    courseId,
+    lessonId
+) {
+
+    const course =
+        courses.find(function(item) {
+
+            return Number(item.id) ===
+                Number(courseId);
+
+        });
+
+
+    if (!course) {
+
+        return;
+
+    }
+
+
+    const lesson =
+        course.lessonsData.find(function(item) {
+
+            return Number(item.id) ===
+                Number(lessonId);
+
+        });
+
+
+    if (!lesson || !Array.isArray(lesson.quiz)) {
+
+        return;
+
+    }
+
+
+    let score = 0;
+
+    let unanswered = 0;
+
+
+    lesson.quiz.forEach(
+        function(question, index) {
+
+            const selected =
+                document.querySelector(
+                    `input[name="q${index}"]:checked`
+                );
+
+
+            if (!selected) {
+
+                unanswered++;
+
+                return;
+
+            }
+
+
+            if (
+                Number(selected.value) ===
+                Number(question.answer)
+            ) {
+
+                score++;
+
+            }
+
+        }
+    );
+
+
+    const result =
+        document.getElementById(
+            "quizResult"
+        );
+
+
+    if (!result) {
+
+        return;
+
+    }
+
+
+    result.style.display =
+        "block";
+
+
+    if (unanswered > 0) {
+
+        result.innerHTML = `
+
+            ⚠️ Please answer all questions.
+
+            <br><br>
+
+            You still have
+            <strong>
+                ${unanswered}
+            </strong>
+            unanswered question(s).
+
+        `;
+
+        result.style.background =
+            "#fef3c7";
+
+        result.style.color =
+            "#92400e";
+
+        return;
+
+    }
+
+
+    result.innerHTML = `
+
+        🎉 <strong>Quiz completed!</strong>
+
+        <br><br>
+
+        Your score:
+
+        <strong>
+            ${score} / ${lesson.quiz.length}
+        </strong>
+
+        <br><br>
+
+        ${
+            score === lesson.quiz.length
+                ? "Excellent work! 🎉"
+                : "Good effort! Keep learning and try again."
+        }
+
+    `;
+
+}
+
+
+/* =====================================================
+   COMPLETE LESSON
+===================================================== */
+
+function completeLesson(
+    courseId,
+    lessonId
+) {
+
+    const key =
+        "learnhub_completed_" +
+        courseId +
+        "_" +
+        lessonId;
+
+
+    localStorage.setItem(
+        key,
+        "true"
+    );
+
+
+    alert(
+        "Lesson completed successfully! ✓"
+    );
+
+}
+
+
+/* =====================================================
+   FINISH COURSE
+===================================================== */
+
+function finishCourse(courseId) {
+
+    localStorage.setItem(
+        "learnhub_project_completed_" +
+        courseId,
+        "true"
+    );
+
+
+    /*
+       FINAL COURSE BUTTON
+
+       This uses certificate.html directly.
+       It does NOT use coursedetails.html.
+    */
+
+    window.location.href =
+        "certificate.html?course=" +
+        encodeURIComponent(courseId);
+
+}
+
+
+/* =====================================================
+   START
+===================================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        loadLesson();
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>

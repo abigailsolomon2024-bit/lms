@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>LearnHub | Certificate</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .certificate-nav {
+            padding: 18px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .certificate-logo {
+            color: #2563eb;
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .certificate-nav a {
+            color: #475569;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .certificate-nav a:hover {
+            color: #2563eb;
+        }
+
+        .certificate-page {
+            max-width: 1100px;
+            margin: auto;
+            padding: 50px 20px;
+        }
+
+        .certificate {
+            position: relative;
+            padding: 70px 80px;
+            background: #ffffff;
+            border: 10px solid #2563eb;
+            outline: 2px solid #dbeafe;
+            outline-offset: -25px;
+            text-align: center;
+            box-shadow:
+                0 15px 40px
+                rgba(15, 23, 42, 0.12);
+        }
+
+        .certificate-top {
+            margin-bottom: 30px;
+        }
+
+        .certificate-symbol {
+            font-size: 55px;
+            margin-bottom: 10px;
+        }
+
+        .certificate h1 {
+            margin: 0 0 10px;
+            color: #2563eb;
+            font-size: 42px;
+            letter-spacing: 2px;
+        }
+
+        .certificate-subtitle {
+            color: #64748b;
+            font-size: 15px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .presented {
+            margin-top: 35px;
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        .student-name {
+            margin: 15px 0;
+            color: #0f172a;
+            font-size: 42px;
+            font-family: Georgia, serif;
+            font-weight: 700;
+        }
+
+        .completion-text {
+            margin-top: 20px;
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        .course-name {
+            margin: 15px 0 20px;
+            color: #2563eb;
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        .description {
+            max-width: 700px;
+            margin: auto;
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .certificate-details {
+            margin-top: 45px;
+            padding-top: 25px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            border-top: 1px solid #cbd5e1;
+        }
+
+        .detail strong {
+            display: block;
+            margin-bottom: 7px;
+            color: #0f172a;
+            font-size: 13px;
+        }
+
+        .detail span {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .signature-section {
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .signature {
+            width: 200px;
+        }
+
+        .signature-line {
+            height: 1px;
+            background: #334155;
+            margin-bottom: 8px;
+        }
+
+        .signature p {
+            margin: 0;
+            color: #475569;
+            font-size: 12px;
+        }
+
+        .learnhub-seal {
+            width: 75px;
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #2563eb;
+            border-radius: 50%;
+            color: #2563eb;
+            font-size: 28px;
+        }
+
+        .certificate-actions {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .certificate-button {
+            padding: 13px 22px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .certificate-button:hover {
+            background: #1d4ed8;
+        }
+
+        .certificate-button.secondary {
+            background: #ffffff;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+        }
+
+        .certificate-button.secondary:hover {
+            background: #f8fafc;
+        }
+
+        .no-certificate {
+            max-width: 650px;
+            margin: 60px auto;
+            padding: 45px 25px;
+            text-align: center;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            box-shadow:
+                0 10px 30px
+                rgba(15, 23, 42, 0.08);
+        }
+
+        .no-certificate-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .no-certificate h2 {
+            margin: 0 0 10px;
+            font-size: 25px;
+        }
+
+        .no-certificate p {
+            margin: 0 auto 25px;
+            max-width: 500px;
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .loading-certificate {
+            text-align: center;
+            padding: 80px 20px;
+            color: #64748b;
+        }
+
+        @media (max-width: 700px) {
+
+            .certificate-nav {
+                padding: 15px 20px;
+            }
+
+            .certificate-page {
+                padding: 25px 10px;
+            }
+
+            .certificate {
+                padding: 50px 25px;
+                border-width: 6px;
+                outline-offset: -18px;
+            }
+
+            .certificate h1 {
+                font-size: 30px;
+            }
+
+            .student-name {
+                font-size: 30px;
+            }
+
+            .course-name {
+                font-size: 23px;
+            }
+
+            .certificate-details {
+                grid-template-columns: 1fr;
+            }
+
+            .signature-section {
+                flex-direction: column;
+                align-items: center;
+                gap: 30px;
+            }
+
+            .certificate-actions {
+                flex-direction: column;
+            }
+
+            .certificate-button {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        @media print {
+
+            body {
+                background: #ffffff;
+            }
+
+            .certificate-nav,
+            .certificate-actions {
+                display: none;
+            }
+
+            .certificate-page {
+                padding: 0;
+                max-width: none;
+            }
+
+            .certificate {
+                min-height: 95vh;
+                box-shadow: none;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<nav class="certificate-nav">
+
+    <div class="certificate-logo">
+        🎓 LearnHub
+    </div>
+
+    <a href="student-dashboard.html">
+        ← Student Dashboard
+    </a>
+
+</nav>
+
+
+<main class="certificate-page">
+
+    <div id="certificateArea">
+
+        <div class="loading-certificate">
+
+            <h2>
+                Preparing your certificate...
+            </h2>
+
+            <p>
+                Please wait.
+            </p>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<!-- COURSE DATA -->
+
+<script src="courses-data.js"></script>
+
+
+<script>
+
+/* =====================================================
+   GET COURSE ID
+===================================================== */
+
+function getCourseId() {
+
+    const params =
+        new URLSearchParams(
+            window.location.search
+        );
+
+    let courseId =
+        params.get("course") ||
+        params.get("courseId") ||
+        params.get("id");
+
+
+    /* If no course was supplied, use Course 1 */
+
+    if (!courseId) {
+        courseId = "1";
+    }
+
+
+    return Number(courseId);
+
+}
+
+
+/* =====================================================
+   FIND COURSE
+===================================================== */
+
+function getCourse(courseId) {
+
+    if (
+        typeof courses === "undefined" ||
+        !Array.isArray(courses)
+    ) {
+        return null;
+    }
+
+
+    return courses.find(
+        function(course) {
+
+            return Number(course.id) ===
+                Number(courseId);
+
+        }
+    ) || null;
+
+}
+
+
+/* =====================================================
+   GET STUDENT NAME
+===================================================== */
+
+function getStudentName() {
+
+    /*
+       First check the same name used by LearnHub's
+       default student.
+    */
+
+    const savedName =
+        localStorage.getItem(
+            "learnhub_student_name"
+        );
+
+
+    if (savedName) {
+        return savedName;
+    }
+
+
+    /*
+       Check other common LearnHub storage names.
+    */
+
+    const student =
+        localStorage.getItem(
+            "learnhub_student"
+        );
+
+
+    if (student) {
+
+        try {
+
+            const data =
+                JSON.parse(student);
+
+
+            if (data.name) {
+                return data.name;
+            }
+
+            if (data.full_name) {
+                return data.full_name;
+            }
+
+        } catch (error) {
+
+            console.log(
+                "Student data could not be read."
+            );
+
+        }
+
+    }
+
+
+    /*
+       Final default name.
+    */
+
+    return "Alex Johnson";
+
+}
+
+
+/* =====================================================
+   CREATE CERTIFICATE ID
+===================================================== */
+
+function createCertificateId(courseId) {
+
+    return (
+        "LH-" +
+        String(courseId).padStart(3, "0") +
+        "-" +
+        new Date().getFullYear() +
+        "-001"
+    );
+
+}
+
+
+/* =====================================================
+   SHOW ERROR
+===================================================== */
+
+function showNoCertificate(message) {
+
+    const area =
+        document.getElementById(
+            "certificateArea"
+        );
+
+
+    area.innerHTML = `
+
+        <div class="no-certificate">
+
+            <div class="no-certificate-icon">
+                🏆
+            </div>
+
+            <h2>
+                Certificate Not Available
+            </h2>
+
+            <p>
+                ${message}
+            </p>
+
+            <a
+                href="student-dashboard.html"
+                class="certificate-button"
+            >
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =====================================================
+   LOAD CERTIFICATE
+===================================================== */
+
+function loadCertificate() {
+
+    const courseId =
+        getCourseId();
+
+
+    const course =
+        getCourse(courseId);
+
+
+    /*
+       Make sure course exists.
+    */
+
+    if (!course) {
+
+        showNoCertificate(
+            "The selected course could not be found."
+        );
+
+        return;
+
+    }
+
+
+    /*
+       THIS IS THE IMPORTANT PART.
+
+       We check the completion record created by
+       lesson.html when Finish Course is clicked.
+
+       We DO NOT check Supabase login.
+       We DO NOT redirect to login.html.
+    */
+
+    const localFinished =
+        localStorage.getItem(
+            "learnhub_project_completed_" +
+            courseId
+        ) === "true";
+
+
+    /*
+       Also check whether all individual lessons
+       were completed.
+    */
+
+    const lessons =
+        course.lessonsData || [];
+
+
+    let completedLessons = 0;
+
+
+    lessons.forEach(
+        function(lesson) {
+
+            const key =
+                "learnhub_completed_" +
+                courseId +
+                "_" +
+                lesson.id;
+
+
+            if (
+                localStorage.getItem(key) ===
+                "true"
+            ) {
+
+                completedLessons++;
+
+            }
+
+        }
+    );
+
+
+    const allLessonsCompleted =
+        lessons.length > 0 &&
+        completedLessons >= lessons.length;
+
+
+    /*
+       Certificate is available if:
+       1. Finish Course was clicked, OR
+       2. All lessons were completed.
+    */
+
+    if (
+        !localFinished &&
+        !allLessonsCompleted
+    ) {
+
+        showNoCertificate(
+
+            "Complete all the lessons and click Finish Course to receive your certificate."
+
+        );
+
+        return;
+
+    }
+
+
+    /* =================================================
+       CERTIFICATE INFORMATION
+    ================================================= */
+
+    const studentName =
+        getStudentName();
+
+
+    const certificateId =
+        createCertificateId(
+            courseId
+        );
+
+
+    const issueDate =
+        new Date().toLocaleDateString(
+            "en-NG",
+            {
+                year: "numeric",
+                month: "long",
+                day: "numeric"
+            }
+        );
+
+
+    const courseName =
+        course.title;
+
+
+    /* =================================================
+       SAVE CERTIFICATE
+    ================================================= */
+
+    localStorage.setItem(
+
+        "learnhub_certificate_" +
+        courseId,
+
+        JSON.stringify({
+
+            id:
+                certificateId,
+
+            course:
+                courseName,
+
+            date:
+                issueDate,
+
+            student:
+                studentName
+
+        })
+
+    );
+
+
+    /* =================================================
+       DISPLAY CERTIFICATE
+    ================================================= */
+
+    const area =
+        document.getElementById(
+            "certificateArea"
+        );
+
+
+    area.innerHTML = `
+
+        <div class="certificate">
+
+            <div class="certificate-top">
+
+                <div class="certificate-symbol">
+                    🎓
+                </div>
+
+                <h1>
+                    Certificate
+                </h1>
+
+                <div class="certificate-subtitle">
+                    Of Completion
+                </div>
+
+            </div>
+
+
+            <div class="presented">
+
+                This certificate is proudly
+                presented to
+
+            </div>
+
+
+            <div class="student-name">
+
+                ${studentName}
+
+            </div>
+
+
+            <div class="completion-text">
+
+                for successfully completing the course
+
+            </div>
+
+
+            <div class="course-name">
+
+                ${courseName}
+
+            </div>
+
+
+            <p class="description">
+
+                This certificate recognizes the
+                successful completion of the
+                ${courseName} course, demonstrating
+                commitment, knowledge and practical
+                understanding of the skills covered
+                throughout the course.
+
+            </p>
+
+
+            <div class="certificate-details">
+
+                <div class="detail">
+
+                    <strong>
+                        Certificate ID
+                    </strong>
+
+                    <span>
+                        ${certificateId}
+                    </span>
+
+                </div>
+
+
+                <div class="detail">
+
+                    <strong>
+                        Date Issued
+                    </strong>
+
+                    <span>
+                        ${issueDate}
+                    </span>
+
+                </div>
+
+
+                <div class="detail">
+
+                    <strong>
+                        Course Result
+                    </strong>
+
+                    <span>
+                        Successfully Completed
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="signature-section">
+
+                <div class="signature">
+
+                    <div class="signature-line"></div>
+
+                    <p>
+                        LearnHub Instructor
+                    </p>
+
+                </div>
+
+
+                <div class="learnhub-seal">
+                    ✓
+                </div>
+
+
+                <div class="signature">
+
+                    <div class="signature-line"></div>
+
+                    <p>
+                        LearnHub Director
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="certificate-actions">
+
+            <button
+                class="certificate-button"
+                onclick="window.print()"
+            >
+                🖨️ Print / Save Certificate
+            </button>
+
+
+            <a
+                href="student-dashboard.html"
+                class="certificate-button secondary"
+            >
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =====================================================
+   START
+===================================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        loadCertificate();
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>

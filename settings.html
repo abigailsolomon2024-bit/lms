@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>LearnHub | Settings</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+        }
+
+        /* =========================
+           NAVIGATION
+        ========================= */
+
+        .dashboard-nav {
+            min-height: 70px;
+            padding: 0 40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .logo {
+            color: #2563eb;
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .nav-links a {
+            color: #475569;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #2563eb;
+        }
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        .settings-container {
+            max-width: 950px;
+            margin: auto;
+            padding: 45px 25px 70px;
+        }
+
+        .settings-header {
+            margin-bottom: 30px;
+        }
+
+        .settings-header h1 {
+            margin: 0 0 8px;
+            font-size: 32px;
+        }
+
+        .settings-header p {
+            margin: 0;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* =========================
+           SETTINGS CARD
+        ========================= */
+
+        .settings-card {
+            padding: 28px;
+            margin-bottom: 22px;
+
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+
+            box-shadow:
+                0 8px 25px
+                rgba(15, 23, 42, 0.04);
+        }
+
+        .settings-title {
+            margin-bottom: 25px;
+        }
+
+        .settings-title h2 {
+            margin: 0 0 7px;
+            font-size: 19px;
+        }
+
+        .settings-title p {
+            margin: 0;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        /* =========================
+           FORM
+        ========================= */
+
+        .settings-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 22px;
+        }
+
+        .settings-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .settings-group label {
+            margin-bottom: 8px;
+            color: #334155;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .settings-group input {
+            width: 100%;
+            padding: 13px 14px;
+
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+
+            outline: none;
+
+            background: #ffffff;
+            color: #0f172a;
+
+            font-size: 13px;
+
+            transition: 0.2s ease;
+        }
+
+        .settings-group input:focus {
+            border-color: #2563eb;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(37, 99, 235, 0.10);
+        }
+
+        .settings-save-button {
+            padding: 12px 20px;
+
+            border: none;
+            border-radius: 8px;
+
+            background: #2563eb;
+            color: #ffffff;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.2s ease;
+        }
+
+        .settings-save-button:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        /* =========================
+           OPTIONS
+        ========================= */
+
+        .settings-option,
+        .security-item {
+            padding: 18px 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .settings-option:last-child,
+        .security-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .settings-option:first-of-type,
+        .security-item:first-of-type {
+            padding-top: 0;
+        }
+
+        .settings-option h3,
+        .security-item h3 {
+            margin: 0 0 6px;
+            font-size: 14px;
+        }
+
+        .settings-option p,
+        .security-item p {
+            margin: 0;
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        /* =========================
+           TOGGLE
+        ========================= */
+
+        .toggle {
+            position: relative;
+
+            width: 48px;
+            height: 26px;
+
+            flex-shrink: 0;
+
+            display: inline-block;
+        }
+
+        .toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            inset: 0;
+
+            background: #cbd5e1;
+
+            border-radius: 30px;
+
+            cursor: pointer;
+
+            transition: 0.25s ease;
+        }
+
+        .toggle-slider::before {
+            content: "";
+
+            position: absolute;
+
+            width: 20px;
+            height: 20px;
+
+            left: 3px;
+            top: 3px;
+
+            background: #ffffff;
+
+            border-radius: 50%;
+
+            box-shadow:
+                0 2px 5px
+                rgba(15, 23, 42, 0.2);
+
+            transition: 0.25s ease;
+        }
+
+        .toggle input:checked + .toggle-slider {
+            background: #2563eb;
+        }
+
+        .toggle input:checked + .toggle-slider::before {
+            transform: translateX(22px);
+        }
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        .secondary-button {
+            padding: 11px 17px;
+
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+
+            background: #ffffff;
+            color: #334155;
+
+            font-size: 12px;
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.2s ease;
+        }
+
+        .secondary-button:hover {
+            border-color: #2563eb;
+            color: #2563eb;
+        }
+
+        /* =========================
+           ACCOUNT ACTIONS
+        ========================= */
+
+        .settings-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .settings-back-button {
+            display: inline-block;
+
+            padding: 12px 18px;
+
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+
+            background: #ffffff;
+            color: #334155;
+
+            text-decoration: none;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            transition: 0.2s ease;
+        }
+
+        .settings-back-button:hover {
+            border-color: #2563eb;
+            color: #2563eb;
+        }
+
+        .settings-logout-button {
+            padding: 12px 18px;
+
+            border: none;
+            border-radius: 8px;
+
+            background: #fee2e2;
+            color: #dc2626;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.2s ease;
+        }
+
+        .settings-logout-button:hover {
+            background: #fecaca;
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 800px) {
+
+            .dashboard-nav {
+                padding: 15px 20px;
+
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                width: 100%;
+
+                justify-content: center;
+
+                flex-wrap: wrap;
+
+                gap: 12px;
+            }
+
+            .settings-container {
+                padding: 35px 15px 50px;
+            }
+
+            .settings-header h1 {
+                font-size: 27px;
+            }
+
+            .settings-form-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 550px) {
+
+            .settings-card {
+                padding: 22px;
+            }
+
+            .settings-option,
+            .security-item {
+                align-items: flex-start;
+            }
+
+            .settings-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .settings-back-button,
+            .settings-logout-button {
+                width: 100%;
+                text-align: center;
+            }
+
+            .secondary-button {
+                white-space: nowrap;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         NAVIGATION
+    ========================= -->
+
+    <nav class="dashboard-nav">
+
+        <div class="logo">
+            🎓 LearnHub
+        </div>
+
+
+        <div class="nav-links">
+
+            <a href="student-dashboard.html">
+                Dashboard
+            </a>
+
+            <a href="courses.html">
+                Courses
+            </a>
+
+            <a href="certificates.html">
+                Certificates
+            </a>
+
+            <a href="profile.html">
+                Profile
+            </a>
+
+            <a
+                href="settings.html"
+                class="active"
+            >
+                Settings
+            </a>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =========================
+         SETTINGS
+    ========================= -->
+
+    <main class="settings-container">
+
+
+        <div class="settings-header">
+
+            <h1>
+                Account Settings
+            </h1>
+
+            <p>
+                Manage your LearnHub preferences and account.
+            </p>
+
+        </div>
+
+
+
+        <!-- ACCOUNT INFORMATION -->
+
+        <section class="settings-card">
+
+            <div class="settings-title">
+
+                <h2>
+                    Account Information
+                </h2>
+
+                <p>
+                    Update your account details.
+                </p>
+
+            </div>
+
+
+            <form id="settingsForm">
+
+                <div class="settings-form-grid">
+
+
+                    <div class="settings-group">
+
+                        <label for="settingsName">
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="settingsName"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="settings-group">
+
+                        <label for="settingsEmail">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="settingsEmail"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="settings-save-button"
+                >
+                    Save Changes
+                </button>
+
+            </form>
+
+        </section>
+
+
+
+        <!-- LEARNING PREFERENCES -->
+
+        <section class="settings-card">
+
+            <div class="settings-title">
+
+                <h2>
+                    Learning Preferences
+                </h2>
+
+                <p>
+                    Customize how you use LearnHub.
+                </p>
+
+            </div>
+
+
+            <div class="settings-option">
+
+                <div>
+
+                    <h3>
+                        Course Reminders
+                    </h3>
+
+                    <p>
+                        Receive reminders to continue your courses.
+                    </p>
+
+                </div>
+
+
+                <label class="toggle">
+
+                    <input
+                        type="checkbox"
+                        id="courseReminders"
+                        checked
+                    >
+
+                    <span class="toggle-slider"></span>
+
+                </label>
+
+            </div>
+
+
+            <div class="settings-option">
+
+                <div>
+
+                    <h3>
+                        Quiz Notifications
+                    </h3>
+
+                    <p>
+                        Get notified when quizzes are available.
+                    </p>
+
+                </div>
+
+
+                <label class="toggle">
+
+                    <input
+                        type="checkbox"
+                        id="quizNotifications"
+                        checked
+                    >
+
+                    <span class="toggle-slider"></span>
+
+                </label>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- SECURITY -->
+
+        <section class="settings-card">
+
+            <div class="settings-title">
+
+                <h2>
+                    Security
+                </h2>
+
+                <p>
+                    Manage your account security.
+                </p>
+
+            </div>
+
+
+            <div class="security-item">
+
+                <div>
+
+                    <h3>
+                        Password
+                    </h3>
+
+                    <p>
+                        Keep your account secure with a strong password.
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    onclick="changePassword()"
+                >
+                    Change Password
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ACCOUNT ACTIONS -->
+
+        <section class="settings-card">
+
+            <div class="settings-title">
+
+                <h2>
+                    Account Actions
+                </h2>
+
+                <p>
+                    Manage your LearnHub account.
+                </p>
+
+            </div>
+
+
+            <div class="settings-actions">
+
+                <a
+                    href="student-dashboard.html"
+                    class="settings-back-button"
+                >
+                    ← Back to Dashboard
+                </a>
+
+
+                <button
+                    type="button"
+                    class="settings-logout-button"
+                    onclick="logoutStudent()"
+                >
+                    Logout
+                </button>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================= -->
+
+    <script src="app.js"></script>
+
+
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                const student =
+                    getStudent();
+
+
+                document.getElementById(
+                    "settingsName"
+                ).value =
+                    student.name;
+
+
+                document.getElementById(
+                    "settingsEmail"
+                ).value =
+                    student.email;
+
+
+                const savedReminders =
+                    localStorage.getItem(
+                        "learnhubCourseReminders"
+                    );
+
+
+                const savedQuizNotifications =
+                    localStorage.getItem(
+                        "learnhubQuizNotifications"
+                    );
+
+
+                if (
+                    savedReminders !== null
+                ) {
+
+                    document.getElementById(
+                        "courseReminders"
+                    ).checked =
+                        savedReminders === "true";
+
+                }
+
+
+                if (
+                    savedQuizNotifications !== null
+                ) {
+
+                    document.getElementById(
+                        "quizNotifications"
+                    ).checked =
+                        savedQuizNotifications === "true";
+
+                }
+
+            }
+        );
+
+
+        /* =========================
+           SAVE ACCOUNT INFORMATION
+        ========================= */
+
+        document.getElementById(
+            "settingsForm"
+        ).addEventListener(
+            "submit",
+            function (event) {
+
+                event.preventDefault();
+
+
+                const student =
+                    getStudent();
+
+
+                const name =
+                    document.getElementById(
+                        "settingsName"
+                    ).value.trim();
+
+
+                const email =
+                    document.getElementById(
+                        "settingsEmail"
+                    ).value.trim();
+
+
+                if (!name || !email) {
+
+                    alert(
+                        "Please fill in all fields."
+                    );
+
+                    return;
+
+                }
+
+
+                student.name =
+                    name;
+
+
+                student.email =
+                    email;
+
+
+                saveStudent(
+                    student
+                );
+
+
+                alert(
+                    "Account information updated successfully!"
+                );
+
+            }
+        );
+
+
+        /* =========================
+           LEARNING PREFERENCES
+        ========================= */
+
+        document.getElementById(
+            "courseReminders"
+        ).addEventListener(
+            "change",
+            function () {
+
+                localStorage.setItem(
+                    "learnhubCourseReminders",
+                    this.checked
+                );
+
+            }
+        );
+
+
+        document.getElementById(
+            "quizNotifications"
+        ).addEventListener(
+            "change",
+            function () {
+
+                localStorage.setItem(
+                    "learnhubQuizNotifications",
+                    this.checked
+                );
+
+            }
+        );
+
+
+        /* =========================
+           CHANGE PASSWORD
+        ========================= */
+
+        function changePassword() {
+
+            alert(
+                "Password management will be connected to the authentication system."
+            );
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>
+                   

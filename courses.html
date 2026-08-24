@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>LearnHub | Courses</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+        }
+
+        .dashboard-nav {
+            min-height: 70px;
+            padding: 0 40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .logo {
+            color: #2563eb;
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #475569;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        .courses-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 45px 25px 70px;
+        }
+
+        .courses-header {
+            margin-bottom: 30px;
+        }
+
+        .courses-header h1 {
+            margin: 0 0 8px;
+            font-size: 32px;
+        }
+
+        .courses-header p {
+            margin: 0;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .course-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 22px;
+
+            transition: 0.2s ease;
+
+            display: flex;
+            flex-direction: column;
+        }
+
+        .course-card:hover {
+            transform: translateY(-3px);
+            border-color: #2563eb;
+            box-shadow: 0 8px 25px rgba(15, 23, 42, 0.08);
+        }
+
+        .course-icon {
+            width: 50px;
+            height: 50px;
+
+            margin-bottom: 16px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #eff6ff;
+            border-radius: 11px;
+
+            font-size: 23px;
+        }
+
+        .course-card h2 {
+            margin: 0 0 8px;
+            font-size: 18px;
+        }
+
+        .course-card p {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.6;
+
+            min-height: 65px;
+
+            margin-bottom: 10px;
+        }
+
+        .course-details {
+            margin: 10px 0 18px;
+
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .course-level {
+            color: #2563eb;
+            font-weight: 700;
+        }
+
+        .course-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .view-button,
+        .enroll-button {
+            flex: 1;
+
+            padding: 11px 8px;
+
+            border-radius: 8px;
+
+            font-size: 12px;
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.2s ease;
+        }
+
+        .view-button {
+            background: #ffffff;
+            color: #2563eb;
+            border: 1px solid #2563eb;
+        }
+
+        .view-button:hover {
+            background: #eff6ff;
+        }
+
+        .enroll-button {
+            background: #2563eb;
+            color: #ffffff;
+            border: 1px solid #2563eb;
+        }
+
+        .enroll-button:hover {
+            background: #1d4ed8;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px 20px;
+
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        .error-message {
+            text-align: center;
+            padding: 30px;
+
+            background: #fee2e2;
+            color: #991b1b;
+
+            border-radius: 10px;
+        }
+
+        @media (max-width: 950px) {
+
+            .course-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 700px) {
+
+            .dashboard-nav {
+                padding: 15px 20px;
+
+                flex-direction: column;
+
+                gap: 15px;
+            }
+
+            .nav-links {
+                justify-content: center;
+            }
+
+            .courses-container {
+                padding: 35px 15px 50px;
+            }
+
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="dashboard-nav">
+
+        <div class="logo">
+            🎓 LearnHub
+        </div>
+
+        <div class="nav-links">
+
+            <a href="student-dashboard.html">
+                Dashboard
+            </a>
+
+            <a href="courses.html">
+                Courses
+            </a>
+
+            <a href="my-learning.html">
+                My Learning
+            </a>
+
+            <a href="certificate.html">
+                Certificates
+            </a>
+
+            <a href="profile.html">
+                Profile
+            </a>
+
+            <a href="settings.html">
+                Settings
+            </a>
+
+            <a href="notifications.html">
+                🔔
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- COURSES -->
+
+    <main class="courses-container">
+
+        <div class="courses-header">
+
+            <h1>
+                Explore Courses
+            </h1>
+
+            <p>
+                Choose a course and start building valuable skills.
+            </p>
+
+        </div>
+
+
+        <div
+            id="courseGrid"
+            class="course-grid"
+        >
+
+            <div class="loading">
+                Loading courses...
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- IMPORTANT FILES -->
+
+    <script src="courses-data.js"></script>
+
+    <script src="supabase-config.js"></script>
+
+
+    <script>
+
+        /* ==========================================
+           COURSE ICONS
+        ========================================== */
+
+        const courseIcons = {
+
+            1: "💻",
+            2: "🎨",
+            3: "📣",
+            4: "🐍",
+            5: "📊",
+            6: "🖌️",
+            7: "📱",
+            8: "💼",
+            9: "🔐",
+            10: "🚀",
+            11: "🗣️",
+            12: "📋"
+
+        };
+
+
+        /* ==========================================
+           OPEN COURSE DETAILS
+        ========================================== */
+
+        function viewCourse(courseId) {
+
+            window.location.href =
+                "course-details.html?id=" +
+                courseId;
+
+        }
+
+
+        /* ==========================================
+           ENROLL COURSE
+        ========================================== */
+
+        function enrollCourse(courseId) {
+
+            /*
+             * Do NOT ask the user to create
+             * another account here.
+             *
+             * Take them directly to the
+             * selected course.
+             */
+
+            window.location.href =
+                "course-details.html?id=" +
+                courseId;
+
+        }
+
+
+        /* ==========================================
+           DISPLAY COURSES
+        ========================================== */
+
+        function displayCourses() {
+
+            const grid =
+                document.getElementById(
+                    "courseGrid"
+                );
+
+
+            /*
+             * Check that courses-data.js
+             * actually loaded.
+             */
+
+            if (
+                typeof courses === "undefined"
+            ) {
+
+                grid.innerHTML = `
+
+                    <div class="error-message">
+
+                        <strong>
+                            Courses could not be loaded.
+                        </strong>
+
+                        <br><br>
+
+                        Make sure the file is named exactly:
+
+                        <br>
+
+                        <strong>
+                            courses-data.js
+                        </strong>
+
+                    </div>
+
+                `;
+
+                return;
+
+            }
+
+
+            /*
+             * Check that we have courses.
+             */
+
+            if (
+                !Array.isArray(courses) ||
+                courses.length === 0
+            ) {
+
+                grid.innerHTML = `
+
+                    <div class="error-message">
+
+                        No courses available.
+
+                    </div>
+
+                `;
+
+                return;
+
+            }
+
+
+            /*
+             * Clear loading message.
+             */
+
+            grid.innerHTML = "";
+
+
+            /*
+             * Display ALL courses.
+             */
+
+            courses.forEach(
+                function(course) {
+
+                    const courseId =
+                        Number(course.id);
+
+
+                    const icon =
+                        courseIcons[courseId]
+                        || "📚";
+
+
+                    const card =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    card.className =
+                        "course-card";
+
+
+                    card.innerHTML = `
+
+                        <div class="course-icon">
+
+                            ${icon}
+
+                        </div>
+
+
+                        <h2>
+                            ${course.title}
+                        </h2>
+
+
+                        <p>
+
+                            ${
+                                course.description
+                                ||
+                                "Learn valuable skills with this practical course."
+                            }
+
+                        </p>
+
+
+                        <div class="course-details">
+
+                            <span>
+                                📚
+                                ${
+                                    course.lessons
+                                    ||
+                                    (
+                                        course.lessonsData
+                                        ?
+                                        course.lessonsData.length
+                                        :
+                                        0
+                                    )
+                                }
+                                Lessons
+                            </span>
+
+
+                            <span class="course-level">
+
+                                ${
+                                    course.level
+                                    ||
+                                    "Beginner"
+                                }
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="course-actions">
+
+                            <button
+                                class="view-button"
+                                onclick="viewCourse(${courseId})"
+                            >
+
+                                View Course
+
+                            </button>
+
+
+                            <button
+                                class="enroll-button"
+                                onclick="enrollCourse(${courseId})"
+                            >
+
+                                Enroll Now
+
+                            </button>
+
+                        </div>
+
+                    `;
+
+
+                    grid.appendChild(card);
+
+                }
+            );
+
+        }
+
+
+        /* ==========================================
+           START
+        ========================================== */
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function() {
+
+                displayCourses();
+
+            }
+        );
+
+    </script>
+
+
+</body>
+
+</html>

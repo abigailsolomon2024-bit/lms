@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>LearnHub | Login</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .login-page {
+            min-height: 100vh;
+
+            background: #f8fafc;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 40px 20px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 450px;
+
+            background: #ffffff;
+
+            padding: 40px;
+
+            border-radius: 18px;
+
+            border: 1px solid #e2e8f0;
+
+            box-shadow:
+                0 15px 40px rgba(15, 23, 42, 0.10);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-logo {
+            width: 65px;
+            height: 65px;
+
+            margin: 0 auto 15px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #dbeafe;
+
+            border-radius: 16px;
+
+            font-size: 32px;
+        }
+
+        .login-header h1 {
+            margin: 0 0 8px;
+
+            color: #0f172a;
+
+            font-size: 30px;
+        }
+
+        .login-header p {
+            margin: 0;
+
+            color: #64748b;
+
+            font-size: 14px;
+        }
+
+        .login-form {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 18px;
+        }
+
+        .login-group {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 7px;
+        }
+
+        .login-group label {
+            color: #334155;
+
+            font-size: 14px;
+
+            font-weight: 600;
+        }
+
+        .login-group input {
+            width: 100%;
+
+            padding: 14px 15px;
+
+            border: 1px solid #cbd5e1;
+
+            border-radius: 9px;
+
+            outline: none;
+
+            font-size: 14px;
+
+            transition: 0.3s;
+        }
+
+        .login-group input:focus {
+            border-color: #2563eb;
+
+            box-shadow:
+                0 0 0 3px rgba(37, 99, 235, 0.10);
+        }
+
+        .forgot-password {
+            text-align: right;
+
+            margin-top: -8px;
+        }
+
+        .forgot-password a {
+            color: #2563eb;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            text-decoration: none;
+        }
+
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+
+        .login-submit {
+            width: 100%;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 9px;
+
+            background: #2563eb;
+
+            color: #ffffff;
+
+            font-size: 15px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .login-submit:hover {
+            background: #1d4ed8;
+
+            transform: translateY(-1px);
+        }
+
+        .login-submit:disabled {
+            opacity: 0.7;
+
+            cursor: not-allowed;
+
+            transform: none;
+        }
+
+        .login-message {
+            min-height: 20px;
+
+            text-align: center;
+
+            font-size: 14px;
+
+            line-height: 1.5;
+        }
+
+        .login-footer {
+            margin-top: 25px;
+
+            padding-top: 20px;
+
+            border-top: 1px solid #e2e8f0;
+
+            text-align: center;
+
+            color: #64748b;
+
+            font-size: 14px;
+        }
+
+        .login-footer a {
+            color: #2563eb;
+
+            font-weight: 600;
+
+            text-decoration: none;
+        }
+
+        .login-footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+
+            .login-card {
+                padding: 30px 22px;
+            }
+
+            .login-header h1 {
+                font-size: 26px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <main class="login-page">
+
+
+        <div class="login-card">
+
+
+            <!-- HEADER -->
+
+            <div class="login-header">
+
+                <div class="login-logo">
+                    🎓
+                </div>
+
+                <h1>
+                    Welcome Back
+                </h1>
+
+                <p>
+                    Login to continue your learning journey.
+                </p>
+
+            </div>
+
+
+            <!-- LOGIN FORM -->
+
+            <form
+                id="loginForm"
+                class="login-form"
+            >
+
+
+                <div class="login-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email address"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="login-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="forgot-password">
+
+                    <a href="#">
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="login-submit"
+                    id="loginButton"
+                >
+                    Login
+                </button>
+
+
+                <p
+                    id="loginMessage"
+                    class="login-message"
+                ></p>
+
+
+            </form>
+
+
+            <!-- FOOTER -->
+
+            <div class="login-footer">
+
+                Don't have an account?
+
+                <a href="signup.html">
+                    Create Account
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+    </main>
+
+
+    <!-- ==========================================
+         SUPABASE LIBRARY
+    ========================================== -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+    ></script>
+
+
+    <!-- ==========================================
+         SUPABASE CONFIG
+    ========================================== -->
+
+    <script src="supabase-config.js"></script>
+
+
+    <!-- ==========================================
+         LOGIN
+    ========================================== -->
+
+    <script>
+
+        const loginForm =
+            document.getElementById("loginForm");
+
+
+        const loginButton =
+            document.getElementById("loginButton");
+
+
+        const loginMessage =
+            document.getElementById("loginMessage");
+
+
+        loginForm.addEventListener(
+            "submit",
+            async function(event) {
+
+                event.preventDefault();
+
+
+                const email =
+                    document
+                    .getElementById("email")
+                    .value
+                    .trim();
+
+
+                const password =
+                    document
+                    .getElementById("password")
+                    .value;
+
+
+                loginMessage.textContent = "";
+
+
+                if (!email || !password) {
+
+                    loginMessage.textContent =
+                        "Please enter your email and password.";
+
+                    loginMessage.style.color =
+                        "#dc2626";
+
+                    return;
+
+                }
+
+
+                loginButton.disabled = true;
+
+                loginButton.textContent =
+                    "Logging in...";
+
+
+                try {
+
+                    const {
+                        data,
+                        error
+                    } =
+                        await supabaseClient.auth
+                        .signInWithPassword({
+
+                            email:
+                                email,
+
+                            password:
+                                password
+
+                        });
+
+
+                    if (error) {
+
+                        throw error;
+
+                    }
+
+
+                    /* SAVE LOGIN STATE */
+
+                    localStorage.setItem(
+                        "learnhubLoggedIn",
+                        "true"
+                    );
+
+
+                    localStorage.setItem(
+                        "learnhubUserEmail",
+                        email
+                    );
+
+
+                    /* SAVE USER NAME */
+
+                    if (
+                        data &&
+                        data.user &&
+                        data.user.user_metadata &&
+                        data.user.user_metadata.full_name
+                    ) {
+
+                        const existingStudent =
+                            localStorage.getItem(
+                                "learnhubStudent"
+                            );
+
+
+                        let student;
+
+
+                        if (existingStudent) {
+
+                            student =
+                                JSON.parse(
+                                    existingStudent
+                                );
+
+                        } else {
+
+                            student = {
+
+                                name: "",
+
+                                email: email,
+
+                                enrolledCourses: [],
+
+                                certificates: [],
+
+                                quizResults: []
+
+                            };
+
+                        }
+
+
+                        student.name =
+                            data.user
+                            .user_metadata
+                            .full_name;
+
+
+                        student.email =
+                            email;
+
+
+                        localStorage.setItem(
+                            "learnhubStudent",
+                            JSON.stringify(student)
+                        );
+
+                    }
+
+
+                    loginMessage.textContent =
+                        "Login successful! Redirecting...";
+
+
+                    loginMessage.style.color =
+                        "#16a34a";
+
+
+                    setTimeout(
+                        function() {
+
+                            window.location.href =
+                                "student-dashboard.html";
+
+                        },
+                        800
+                    );
+
+
+                } catch (error) {
+
+                    console.error(
+                        "Login error:",
+                        error
+                    );
+
+
+                    loginMessage.textContent =
+                        error.message ||
+                        "Unable to login. Please check your email and password.";
+
+
+                    loginMessage.style.color =
+                        "#dc2626";
+
+
+                    loginButton.disabled =
+                        false;
+
+
+                    loginButton.textContent =
+                        "Login";
+
+                }
+
+            }
+        );
+
+    </script>
+
+
+</body>
+
+</html>

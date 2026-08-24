@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>LearnHub | Student Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+        }
+
+        .dashboard-nav {
+            min-height: 70px;
+            padding: 0 40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .logo {
+            color: #2563eb;
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .nav-links a {
+            color: #475569;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        .logout-button {
+            border: none;
+            background: transparent;
+            color: #dc2626;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .dashboard-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 45px 25px 70px;
+        }
+
+        .welcome-section {
+            margin-bottom: 30px;
+        }
+
+        .welcome-section h1 {
+            margin: 0 0 8px;
+            font-size: 32px;
+        }
+
+        .welcome-section p {
+            margin: 0;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            padding: 22px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 13px;
+        }
+
+        .stat-card span {
+            display: block;
+            margin-bottom: 7px;
+            color: #2563eb;
+            font-size: 27px;
+            font-weight: 700;
+        }
+
+        .stat-card p {
+            margin: 0;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .section-header {
+            margin-bottom: 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .section-header h2 {
+            margin: 0;
+            font-size: 21px;
+        }
+
+        .section-header a {
+            color: #2563eb;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .continue-card {
+            padding: 25px;
+            margin-bottom: 40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+        }
+
+        .continue-content {
+            flex: 1;
+        }
+
+        .continue-label {
+            display: inline-block;
+            margin-bottom: 9px;
+
+            color: #2563eb;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .continue-content h3 {
+            margin: 0 0 8px;
+            font-size: 20px;
+        }
+
+        .continue-content p {
+            margin: 0 0 15px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .progress-wrapper {
+            max-width: 550px;
+        }
+
+        .progress-top {
+            margin-bottom: 7px;
+
+            display: flex;
+            justify-content: space-between;
+
+            color: #64748b;
+            font-size: 11px;
+        }
+
+        .progress-bar {
+            height: 8px;
+            overflow: hidden;
+
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #2563eb;
+            border-radius: 10px;
+        }
+
+        .continue-button {
+            padding: 12px 18px;
+
+            background: #2563eb;
+            color: #ffffff;
+
+            border-radius: 7px;
+            text-decoration: none;
+
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .continue-button:hover {
+            background: #1d4ed8;
+        }
+
+        .dashboard-courses {
+            margin-bottom: 40px;
+        }
+
+        .course-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .dashboard-course-card {
+            padding: 20px;
+
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 13px;
+        }
+
+        .course-icon {
+            width: 45px;
+            height: 45px;
+
+            margin-bottom: 15px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #eff6ff;
+            border-radius: 10px;
+
+            font-size: 21px;
+        }
+
+        .dashboard-course-card h3 {
+            margin: 0 0 8px;
+            font-size: 16px;
+        }
+
+        .dashboard-course-card p {
+            margin: 0 0 14px;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .mini-progress {
+            height: 6px;
+            margin-bottom: 8px;
+
+            overflow: hidden;
+
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+
+        .mini-progress-fill {
+            height: 100%;
+            background: #2563eb;
+            border-radius: 10px;
+        }
+
+        .course-progress-text {
+            color: #64748b;
+            font-size: 11px;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .quick-action {
+            padding: 20px;
+
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+
+            text-decoration: none;
+            color: #0f172a;
+
+            transition: 0.2s ease;
+        }
+
+        .quick-action:hover {
+            transform: translateY(-3px);
+            border-color: #2563eb;
+        }
+
+        .quick-action strong {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+
+        .quick-action span {
+            color: #64748b;
+            font-size: 11px;
+        }
+
+        .dashboard-message {
+            padding: 25px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 13px;
+            color: #64748b;
+            grid-column: 1 / -1;
+        }
+
+        @media (max-width: 950px) {
+
+            .dashboard-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .course-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 700px) {
+
+            .dashboard-nav {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .dashboard-container {
+                padding: 35px 15px 50px;
+            }
+
+            .welcome-section h1 {
+                font-size: 27px;
+            }
+
+            .dashboard-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .continue-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .course-list {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<nav class="dashboard-nav">
+
+    <div class="logo">
+        🎓 LearnHub
+    </div>
+
+    <div class="nav-links">
+
+        <a href="student-dashboard.html">
+            Dashboard
+        </a>
+
+        <a href="courses.html">
+            Courses
+        </a>
+
+        <a href="my-learning.html">
+            My Learning
+        </a>
+
+        <a href="certificate.html">
+            Certificates
+        </a>
+
+        <a href="profile.html">
+            Profile
+        </a>
+
+        <a href="settings.html">
+            Settings
+        </a>
+
+        <a href="notifications.html">
+            🔔
+        </a>
+
+        <button
+            class="logout-button"
+            id="logoutButton"
+        >
+            Logout
+        </button>
+
+    </div>
+
+</nav>
+
+
+<!-- =========================
+     MAIN DASHBOARD
+========================= -->
+
+<main class="dashboard-container">
+
+
+    <section class="welcome-section">
+
+        <h1>
+            Welcome back,
+            <span id="studentName">
+                Student
+            </span>
+            👋
+        </h1>
+
+        <p>
+            Continue learning and keep building your skills.
+        </p>
+
+    </section>
+
+
+    <!-- =========================
+         STATISTICS
+    ========================= -->
+
+    <section class="dashboard-stats">
+
+        <div class="stat-card">
+
+            <span id="courseCount">
+                0
+            </span>
+
+            <p>
+                Enrolled Courses
+            </p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <span id="lessonCount">
+                0
+            </span>
+
+            <p>
+                Lessons Completed
+            </p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <span id="certificateCount">
+                0
+            </span>
+
+            <p>
+                Certificates
+            </p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <span id="overallProgress">
+                0%
+            </span>
+
+            <p>
+                Overall Progress
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         CONTINUE LEARNING
+    ========================= -->
+
+    <section>
+
+        <div class="section-header">
+
+            <h2>
+                Continue Learning
+            </h2>
+
+            <a href="my-learning.html">
+                View All
+            </a>
+
+        </div>
+
+
+        <div
+            class="continue-card"
+            id="continueCard"
+        >
+
+            <div class="continue-content">
+
+                <span class="continue-label">
+                    CONTINUE LEARNING
+                </span>
+
+                <h3 id="continueTitle">
+                    No course yet
+                </h3>
+
+                <p id="continueLessons">
+                    Enroll in a course to start learning.
+                </p>
+
+
+                <div class="progress-wrapper">
+
+                    <div class="progress-top">
+
+                        <span>
+                            Course Progress
+                        </span>
+
+                        <strong id="continueProgress">
+                            0%
+                        </strong>
+
+                    </div>
+
+
+                    <div class="progress-bar">
+
+                        <div
+                            class="progress-fill"
+                            id="continueProgressBar"
+                            style="width:0%"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <a
+                href="courses.html"
+                class="continue-button"
+                id="continueButton"
+            >
+                Explore Courses
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         MY COURSES
+    ========================= -->
+
+    <section class="dashboard-courses">
+
+        <div class="section-header">
+
+            <h2>
+                My Courses
+            </h2>
+
+            <a href="my-learning.html">
+                View All
+            </a>
+
+        </div>
+
+
+        <div
+            class="course-list"
+            id="courseList"
+        ></div>
+
+    </section>
+
+
+    <!-- =========================
+         QUICK ACTIONS
+    ========================= -->
+
+    <section>
+
+        <div class="section-header">
+
+            <h2>
+                Quick Actions
+            </h2>
+
+        </div>
+
+
+        <div class="quick-actions">
+
+            <a
+                href="courses.html"
+                class="quick-action"
+            >
+
+                <strong>
+                    📚 Explore Courses
+                </strong>
+
+                <span>
+                    Discover new courses and skills.
+                </span>
+
+            </a>
+
+
+            <a
+                href="certificate.html"
+                class="quick-action"
+            >
+
+                <strong>
+                    🏆 My Certificates
+                </strong>
+
+                <span>
+                    View your earned certificates.
+                </span>
+
+            </a>
+
+
+            <a
+                href="notifications.html"
+                class="quick-action"
+            >
+
+                <strong>
+                    🔔 Notifications
+                </strong>
+
+                <span>
+                    Check your latest updates.
+                </span>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script src="courses-data.js"></script>
+
+<script src="supabase-config.js"></script>
+
+<script src="app.js"></script>
+
+
+<script>
+
+/* ==========================================
+   COURSE INFORMATION
+========================================== */
+
+function getCourseInfo(courseId) {
+
+    const id = Number(courseId);
+
+    /*
+       This supports the course data already used
+       by LearnHub without changing courses-data.js.
+    */
+
+    if (
+        typeof courses !== "undefined" &&
+        Array.isArray(courses)
+    ) {
+
+        const found = courses.find(function(course) {
+
+            return Number(
+                course.id ||
+                course.course_id
+            ) === id;
+
+        });
+
+        if (found) {
+            return found;
+        }
+
+    }
+
+
+    if (
+        typeof defaultCourses !== "undefined" &&
+        Array.isArray(defaultCourses)
+    ) {
+
+        const found = defaultCourses.find(function(course) {
+
+            return Number(
+                course.id ||
+                course.course_id
+            ) === id;
+
+        });
+
+        if (found) {
+            return found;
+        }
+
+    }
+
+
+    /*
+       Fallback information for the existing
+       LearnHub course IDs.
+    */
+
+    const fallbackCourses = {
+
+        1: {
+            title: "Web Development",
+            icon: "💻"
+        },
+
+        2: {
+            title: "UI/UX Design",
+            icon: "🎨"
+        },
+
+        3: {
+            title: "Digital Marketing",
+            icon: "📣"
+        },
+
+        4: {
+            title: "Python Programming",
+            icon: "🐍"
+        },
+
+        5: {
+            title: "Computer Fundamentals",
+            icon: "🖥️"
+        },
+
+        6: {
+            title: "Entrepreneurship",
+            icon: "💼"
+        },
+
+        7: {
+            title: "Graphic Design",
+            icon: "🎨"
+        },
+
+        8: {
+            title: "Business Management",
+            icon: "📊"
+        },
+
+        9: {
+            title: "JavaScript Programming",
+            icon: "⚡"
+        }
+
+    };
+
+
+    return (
+        fallbackCourses[id] || {
+            title: "LearnHub Course",
+            icon: "📚"
+        }
+    );
+
+}
+
+
+/* ==========================================
+   GET COURSE TITLE
+========================================== */
+
+function getCourseTitle(courseId) {
+
+    const course = getCourseInfo(courseId);
+
+    return (
+        course.title ||
+        course.name ||
+        course.course_name ||
+        "LearnHub Course"
+    );
+
+}
+
+
+/* ==========================================
+   GET COURSE ICON
+========================================== */
+
+function getCourseIcon(courseId) {
+
+    const course = getCourseInfo(courseId);
+
+    return (
+        course.icon ||
+        course.emoji ||
+        "📚"
+    );
+
+}
+
+
+/* ==========================================
+   GET CURRENT SUPABASE USER
+========================================== */
+
+async function getCurrentSupabaseUser() {
+
+    const {
+        data,
+        error
+    } = await supabaseClient.auth.getUser();
+
+
+    if (error) {
+
+        console.error(
+            "Unable to get current user:",
+            error
+        );
+
+        return null;
+
+    }
+
+
+    return data.user;
+
+}
+
+
+/* ==========================================
+   CALCULATE COURSE PROGRESS
+========================================== */
+
+function calculateProgress(completed, total) {
+
+    completed = Number(completed) || 0;
+    total = Number(total) || 0;
+
+
+    if (total <= 0) {
+        return 0;
+    }
+
+
+    const calculated =
+        Math.round(
+            (completed / total) * 100
+        );
+
+
+    return Math.min(
+        100,
+        Math.max(0, calculated)
+    );
+
+}
+
+
+/* ==========================================
+   LOAD DASHBOARD
+========================================== */
+
+async function loadDashboard() {
+
+    const user =
+        await getCurrentSupabaseUser();
+
+
+    if (!user) {
+
+        window.location.href =
+            "login.html";
+
+        return;
+
+    }
+
+
+    /* ======================================
+       STUDENT NAME
+    ====================================== */
+
+    const metadata =
+        user.user_metadata || {};
+
+
+    const studentName =
+        metadata.full_name ||
+        metadata.name ||
+        user.email?.split("@")[0] ||
+        "Student";
+
+
+    document.getElementById(
+        "studentName"
+    ).textContent =
+        studentName;
+
+
+    /* ======================================
+       LOAD PROFILE
+    ====================================== */
+
+    try {
+
+        const {
+            data: profile,
+            error: profileError
+        } =
+            await supabaseClient
+            .from("profiles")
+            .select("*")
+            .eq("id", user.id)
+            .maybeSingle();
+
+
+        if (profileError) {
+
+            console.warn(
+                "Profile could not be loaded:",
+                profileError
+            );
+
+        }
+
+
+        if (
+            profile &&
+            profile.full_name
+        ) {
+
+            document.getElementById(
+                "studentName"
+            ).textContent =
+                profile.full_name;
+
+        }
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Profile loading error:",
+            error
+        );
+
+    }
+
+
+    /* ======================================
+       LOAD ENROLLMENTS
+    ====================================== */
+
+    let enrollments = [];
+
+
+    try {
+
+        const {
+            data,
+            error
+        } =
+            await supabaseClient
+            .from("enrollments")
+            .select("*")
+            .eq("user_id", user.id);
+
+
+        if (error) {
+
+            console.warn(
+                "Enrollment loading error:",
+                error
+            );
+
+        }
+
+        else {
+
+            enrollments =
+                data || [];
+
+        }
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Enrollment error:",
+            error
+        );
+
+    }
+
+
+    /* ======================================
+       COURSE COUNT
+    ====================================== */
+
+    document.getElementById(
+        "courseCount"
+    ).textContent =
+        enrollments.length;
+
+
+    /* ======================================
+       COURSE LIST
+    ====================================== */
+
+    const courseList =
+        document.getElementById(
+            "courseList"
+        );
+
+
+    courseList.innerHTML = "";
+
+
+    if (
+        enrollments.length === 0
+    ) {
+
+        courseList.innerHTML = `
+
+            <div class="dashboard-message">
+
+                You haven't enrolled in any courses yet.
+
+                <br><br>
+
+                <a
+                    href="courses.html"
+                    style="
+                        color:#2563eb;
+                        font-weight:700;
+                        text-decoration:none;
+                    "
+                >
+                    Explore Courses →
+                </a>
+
+            </div>
+
+        `;
+
+    }
+
+
+    enrollments
+        .slice(0, 3)
+        .forEach(function (enrollment) {
+
+
+            const card =
+                document.createElement(
+                    "div"
+                );
+
+
+            card.className =
+                "dashboard-course-card";
+
+
+            const courseId =
+                Number(
+                    enrollment.course_id
+                );
+
+
+            const courseTitle =
+                getCourseTitle(courseId);
+
+
+            const courseIcon =
+                getCourseIcon(courseId);
+
+
+            const completedLessons =
+                Number(
+                    enrollment.completed_lessons
+                ) || 0;
+
+
+            const totalLessons =
+                Number(
+                    enrollment.total_lessons
+                ) || 0;
+
+
+            /*
+               Progress is calculated from the
+               completed and total lesson values.
+
+               If completed_lessons is updated
+               after clicking "Mark Lesson as Complete",
+               the dashboard will show the new
+               percentage automatically.
+            */
+
+            const progress =
+                calculateProgress(
+                    completedLessons,
+                    totalLessons
+                );
+
+
+            card.innerHTML = `
+
+                <div class="course-icon">
+                    ${courseIcon}
+                </div>
+
+                <h3>
+                    ${courseTitle}
+                </h3>
+
+                <p>
+                    ${completedLessons}
+                    of
+                    ${totalLessons}
+                    lessons completed
+                </p>
+
+                <div class="mini-progress">
+
+                    <div
+                        class="mini-progress-fill"
+                        style="width:${progress}%"
+                    ></div>
+
+                </div>
+
+                <span class="course-progress-text">
+
+                    ${progress}%
+                    Complete
+
+                </span>
+
+            `;
+
+
+            courseList.appendChild(
+                card
+            );
+
+        });
+
+
+    /* ======================================
+       CONTINUE LEARNING
+    ====================================== */
+
+    if (
+        enrollments.length > 0
+    ) {
+
+        /*
+           Select the first enrolled course
+           as the current course.
+        */
+
+        const current =
+            enrollments[0];
+
+
+        const courseId =
+            Number(
+                current.course_id
+            );
+
+
+        const courseTitle =
+            getCourseTitle(courseId);
+
+
+        const completed =
+            Number(
+                current.completed_lessons
+            ) || 0;
+
+
+        const total =
+            Number(
+                current.total_lessons
+            ) || 0;
+
+
+        const progress =
+            calculateProgress(
+                completed,
+                total
+            );
+
+
+        document.getElementById(
+            "continueTitle"
+        ).textContent =
+            courseTitle;
+
+
+        document.getElementById(
+            "continueLessons"
+        ).textContent =
+
+            completed +
+            " of " +
+            total +
+            " lessons completed";
+
+
+        document.getElementById(
+            "continueProgress"
+        ).textContent =
+            progress + "%";
+
+
+        document.getElementById(
+            "continueProgressBar"
+        ).style.width =
+            progress + "%";
+
+
+        /*
+           Continue learning remains connected
+           to the existing written lesson page.
+        */
+
+        document.getElementById(
+            "continueButton"
+        ).href =
+
+            "lesson.html?course=" +
+            courseId;
+
+    }
+
+
+    /* ======================================
+       TOTAL COMPLETED LESSONS
+    ====================================== */
+
+    let completedTotal = 0;
+
+
+    enrollments.forEach(
+        function (enrollment) {
+
+            completedTotal +=
+                Number(
+                    enrollment.completed_lessons
+                ) || 0;
+
+        }
+    );
+
+
+    document.getElementById(
+        "lessonCount"
+    ).textContent =
+        completedTotal;
+
+
+    /* ======================================
+       OVERALL PROGRESS
+    ====================================== */
+
+    let totalCompletedLessons = 0;
+    let totalAvailableLessons = 0;
+
+
+    enrollments.forEach(
+        function (enrollment) {
+
+            totalCompletedLessons +=
+                Number(
+                    enrollment.completed_lessons
+                ) || 0;
+
+
+            totalAvailableLessons +=
+                Number(
+                    enrollment.total_lessons
+                ) || 0;
+
+        }
+    );
+
+
+    let overall = 0;
+
+
+    if (
+        totalAvailableLessons > 0
+    ) {
+
+        overall =
+            Math.round(
+                (
+                    totalCompletedLessons /
+                    totalAvailableLessons
+                ) * 100
+            );
+
+    }
+
+
+    overall =
+        Math.min(
+            100,
+            Math.max(0, overall)
+        );
+
+
+    document.getElementById(
+        "overallProgress"
+    ).textContent =
+        overall + "%";
+
+
+    /* ======================================
+       LOAD CERTIFICATE COUNT
+    ====================================== */
+
+    try {
+
+        const {
+            data: certificates,
+            error
+        } =
+            await supabaseClient
+            .from("certificates")
+            .select("id")
+            .eq("user_id", user.id);
+
+
+        if (!error) {
+
+            document.getElementById(
+                "certificateCount"
+            ).textContent =
+                (certificates || []).length;
+
+        }
+
+    }
+
+    catch (error) {
+
+        console.warn(
+            "Certificate loading error:",
+            error
+        );
+
+    }
+
+}
+
+
+/* ==========================================
+   LOGOUT
+========================================== */
+
+document.getElementById(
+    "logoutButton"
+).addEventListener(
+    "click",
+    async function () {
+
+        await supabaseClient.auth.signOut();
+
+
+        localStorage.removeItem(
+            "learnhubLoggedIn"
+        );
+
+
+        localStorage.removeItem(
+            "learnhubUserEmail"
+        );
+
+
+        window.location.href =
+            "login.html";
+
+    }
+);
+
+
+/* ==========================================
+   START DASHBOARD
+========================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    loadDashboard
+);
+
+</script>
+
+
+</body>
+
+</html>

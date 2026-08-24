@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LearnHub | Course Details</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .lesson-item {
+            cursor: pointer;
+            padding: 18px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+            transition: 0.2s ease;
+        }
+
+        .lesson-item:hover {
+            border-color: #2563eb;
+            background: #f8fbff;
+            transform: translateY(-2px);
+        }
+
+        .lesson-item p {
+            margin: 6px 0 0;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .loading-course {
+            text-align: center;
+            padding: 80px 20px;
+            color: #64748b;
+        }
+
+        .error-course {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .error-course a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 22px;
+            background: #2563eb;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .enrolled {
+            background: #16a34a !important;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            🎓 LearnHub
+        </div>
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+
+            <li>
+                <a href="courses.html">Courses</a>
+            </li>
+
+            <li>
+                <a href="index.html#about">About</a>
+            </li>
+
+        </ul>
+
+        <div class="nav-buttons">
+
+            <a href="login.html" class="login-btn">
+                Login
+            </a>
+
+            <a href="signup.html" class="signup-btn">
+                Sign Up
+            </a>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+<main id="coursePage">
+
+    <div class="loading-course">
+
+        <h2>Loading course...</h2>
+
+        <p>Please wait.</p>
+
+    </div>
+
+</main>
+
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+
+            <h3>🎓 LearnHub</h3>
+
+            <p>
+                Learn. Grow. Succeed.
+            </p>
+
+        </div>
+
+        <div>
+
+            <h4>Quick Links</h4>
+
+            <a href="index.html">Home</a>
+
+            <a href="courses.html">Courses</a>
+
+        </div>
+
+        <div>
+
+            <h4>Account</h4>
+
+            <a href="login.html">Login</a>
+
+            <a href="signup.html">Sign Up</a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>
+            © 2026 LearnHub. All rights reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<script src="courses-data.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+<script>
+
+/* =====================================================
+   SUPABASE
+===================================================== */
+
+const SUPABASE_URL =
+    "https://nwveurhhkabzanktlpoq.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+    "sb_publishable_jdecRjAkf8PBgkEAyVa3YQ_9ViDkrte";
+
+const supabaseClient =
+    window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_PUBLISHABLE_KEY
+    );
+
+
+/* =====================================================
+   START
+===================================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    loadCourse
+);
+
+
+/* =====================================================
+   GET URL VALUE
+===================================================== */
+
+function getSelectedCourseId() {
+
+    const params =
+        new URLSearchParams(
+            window.location.search
+        );
+
+    /*
+     * courses.html sends:
+     *
+     * course-details.html?id=COURSE_ID
+     *
+     * So "id" is the main value.
+     */
+
+    const id =
+        params.get("id");
+
+    if (id !== null && id !== "") {
+        return id;
+    }
+
+
+    /*
+     * Also support courseId in case
+     * another page uses that format.
+     */
+
+    const courseId =
+        params.get("courseId");
+
+    if (courseId !== null && courseId !== "") {
+        return courseId;
+    }
+
+
+    return null;
+}
+
+
+/* =====================================================
+   FIND COURSE
+===================================================== */
+
+function findCourse(courseId) {
+
+    if (
+        typeof courses === "undefined" ||
+        !Array.isArray(courses)
+    ) {
+
+        return null;
+
+    }
+
+
+    /*
+     * Compare as strings so that:
+     *
+     * 1 and "1"
+     *
+     * are treated the same.
+     */
+
+    return courses.find(
+        function(course) {
+
+            return String(course.id) ===
+                   String(courseId);
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   LOAD COURSE
+===================================================== */
+
+function loadCourse() {
+
+    const page =
+        document.getElementById(
+            "coursePage"
+        );
+
+
+    /*
+     * Make sure course data exists.
+     */
+
+    if (
+        typeof courses === "undefined" ||
+        !Array.isArray(courses)
+    ) {
+
+        page.innerHTML = `
+
+            <div class="error-course">
+
+                <h2>
+                    Course data could not be loaded.
+                </h2>
+
+                <p>
+                    Please make sure
+                    courses-data.js is available.
+                </p>
+
+                <a href="courses.html">
+                    ← Back to Courses
+                </a>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    /*
+     * Get the selected ID.
+     */
+
+    const courseId =
+        getSelectedCourseId();
+
+
+    /*
+     * If there is no ID, show the error.
+     */
+
+    if (!courseId) {
+
+        page.innerHTML = `
+
+            <div class="error-course">
+
+                <h2>
+                    Course ID is missing.
+                </h2>
+
+                <p>
+                    Please return to Courses
+                    and select a course again.
+                </p>
+
+                <a href="courses.html">
+                    ← Back to Courses
+                </a>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    /*
+     * Find the exact course.
+     */
+
+    const course =
+        findCourse(courseId);
+
+
+    if (!course) {
+
+        page.innerHTML = `
+
+            <div class="error-course">
+
+                <h2>
+                    Course not found.
+                </h2>
+
+                <p>
+                    The selected course does not
+                    exist in your course data.
+                </p>
+
+                <a href="courses.html">
+                    ← Back to Courses
+                </a>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    /*
+     * Correct title.
+     */
+
+    document.title =
+        "LearnHub | " +
+        course.title;
+
+
+    /*
+     * Get lessons for THIS course.
+     */
+
+    const lessons =
+        Array.isArray(course.lessonsData)
+            ? course.lessonsData
+            : [];
+
+
+    /* =================================================
+       PAGE HTML
+    ================================================= */
+
+    page.innerHTML = `
+
+        <section class="course-details-hero">
+
+            <div class="course-details-container">
+
+                <div class="course-details-info">
+
+                    <span class="course-category">
+                        ${course.level || "Beginner"}
+                    </span>
+
+                    <h1>
+                        ${course.title}
+                    </h1>
+
+                    <p>
+                        ${
+                            course.description ||
+                            "Learn valuable skills with LearnHub."
+                        }
+                    </p>
+
+                    <div class="course-rating">
+
+                        ⭐ 4.9
+
+                        <span>•</span>
+
+                        <span>
+                            LearnHub Course
+                        </span>
+
+                    </div>
+
+                    <div class="course-instructor">
+
+                        👨‍🏫
+
+                        <strong>
+                            Instructor:
+                        </strong>
+
+                        LearnHub
+
+                    </div>
+
+                </div>
+
+
+                <div class="course-preview-card">
+
+                    <div class="preview-image">
+                        🎓
+                    </div>
+
+                    <div class="preview-content">
+
+                        <h2>
+                            ${course.title}
+                        </h2>
+
+                        <p class="course-price">
+                            Free
+                        </p>
+
+                        <button
+                            class="primary-btn"
+                            id="enrollButton"
+                        >
+                            Enroll Now
+                        </button>
+
+                        <p class="access-text">
+                            ✓ Full course access
+                        </p>
+
+                        <p class="access-text">
+                            ✓ Written lessons
+                        </p>
+
+                        <p class="access-text">
+                            ✓ Study materials
+                        </p>
+
+                        <p class="access-text">
+                            ✓ Quizzes
+                        </p>
+
+                        <p class="access-text">
+                            ✓ Certificate of completion
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="course-content-section">
+
+            <div class="course-content-container">
+
+
+                <div class="course-main">
+
+                    <h2>
+                        About This Course
+                    </h2>
+
+                    <p>
+                        ${
+                            course.description ||
+                            "This course provides practical learning."
+                        }
+                    </p>
+
+
+                    <h2>
+                        What You'll Learn
+                    </h2>
+
+
+                    <div class="learning-list">
+
+                        <div>✓ Practical skills</div>
+
+                        <div>✓ Written lessons</div>
+
+                        <div>✓ Study materials</div>
+
+                        <div>✓ Lesson quizzes</div>
+
+                        <div>✓ Practical exercises</div>
+
+                        <div>✓ Final project</div>
+
+                    </div>
+
+
+                    <h2>
+                        Course Curriculum
+                    </h2>
+
+
+                    <div
+                        class="curriculum"
+                        id="curriculum"
+                    >
+                    </div>
+
+                </div>
+
+
+                <aside class="course-sidebar">
+
+                    <h3>
+                        Course Information
+                    </h3>
+
+
+                    <div class="course-stat">
+
+                        <span>
+                            📚 Lessons
+                        </span>
+
+                        <strong>
+                            ${lessons.length}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="course-stat">
+
+                        <span>
+                            ⏱ Duration
+                        </span>
+
+                        <strong>
+                            ${
+                                course.duration ||
+                                "Self-paced"
+                            }
+                        </strong>
+
+                    </div>
+
+
+                    <div class="course-stat">
+
+                        <span>
+                            📊 Level
+                        </span>
+
+                        <strong>
+                            ${
+                                course.level ||
+                                "Beginner"
+                            }
+                        </strong>
+
+                    </div>
+
+
+                    <div class="course-stat">
+
+                        <span>
+                            🌍 Language
+                        </span>
+
+                        <strong>
+                            English
+                        </strong>
+
+                    </div>
+
+
+                    <div class="course-stat">
+
+                        <span>
+                            🏆 Certificate
+                        </span>
+
+                        <strong>
+                            Yes
+                        </strong>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+    `;
+
+
+    displayLessons(
+        course,
+        lessons
+    );
+
+
+    const enrollButton =
+        document.getElementById(
+            "enrollButton"
+        );
+
+
+    if (enrollButton) {
+
+        enrollButton.addEventListener(
+            "click",
+            function() {
+
+                enrollCourse(course);
+
+            }
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   DISPLAY LESSONS
+===================================================== */
+
+function displayLessons(
+    course,
+    lessons
+) {
+
+    const curriculum =
+        document.getElementById(
+            "curriculum"
+        );
+
+
+    if (!lessons.length) {
+
+        curriculum.innerHTML = `
+
+            <p>
+                No lessons have been added
+                to this course yet.
+            </p>
+
+        `;
+
+        return;
+
+    }
+
+
+    curriculum.innerHTML = "";
+
+
+    lessons.forEach(
+        function(
+            lesson,
+            index
+        ) {
+
+            const item =
+                document.createElement(
+                    "div"
+                );
+
+
+            item.className =
+                "lesson-item";
+
+
+            /*
+             * Use the lesson's own ID.
+             */
+
+            const lessonId =
+                lesson.id !== undefined
+                    ? lesson.id
+                    : index + 1;
+
+
+            item.innerHTML = `
+
+                <div>
+
+                    <strong>
+
+                        ${String(index + 1).padStart(2, "0")}.
+                        ${
+                            lesson.title ||
+                            "Lesson " + (index + 1)
+                        }
+
+                    </strong>
+
+                    <p>
+                        📖 Written Lesson
+                        • 📝 Quiz
+                    </p>
+
+                </div>
+
+                <span>
+                    →
+                </span>
+
+            `;
+
+
+            /*
+             * Send the COURSE ID and
+             * LESSON ID together.
+             */
+
+            item.addEventListener(
+                "click",
+                function() {
+
+                    window.location.href =
+                        "lesson.html" +
+                        "?courseId=" +
+                        encodeURIComponent(
+                            course.id
+                        ) +
+                        "&lessonId=" +
+                        encodeURIComponent(
+                            lessonId
+                        );
+
+                }
+            );
+
+
+            curriculum.appendChild(
+                item
+            );
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   ENROLL
+===================================================== */
+
+async function enrollCourse(course) {
+
+    const button =
+        document.getElementById(
+            "enrollButton"
+        );
+
+
+    if (!button) {
+        return;
+    }
+
+
+    button.disabled = true;
+
+    button.textContent =
+        "Enrolling...";
+
+
+    try {
+
+        const {
+            data,
+            error
+        } =
+            await supabaseClient.auth.getUser();
+
+
+        /*
+         * If not logged in, simply remember
+         * the enrollment locally.
+         */
+
+        if (
+            error ||
+            !data ||
+            !data.user
+        ) {
+
+            localStorage.setItem(
+                "learnhub_enrolled_" +
+                course.id,
+                "true"
+            );
+
+            button.textContent =
+                "✓ Enrolled";
+
+            button.classList.add(
+                "enrolled"
+            );
+
+            button.disabled = false;
+
+            return;
+
+        }
+
+
+        const user =
+            data.user;
+
+
+        /*
+         * Check existing enrollment.
+         */
+
+        const {
+            data: existing
+        } =
+            await supabaseClient
+                .from("enrollments")
+                .select("id")
+                .eq(
+                    "user_id",
+                    user.id
+                )
+                .eq(
+                    "course_id",
+                    Number(course.id)
+                )
+                .maybeSingle();
+
+
+        if (existing) {
+
+            button.textContent =
+                "✓ Already Enrolled";
+
+            button.classList.add(
+                "enrolled"
+            );
+
+            button.disabled = false;
+
+            return;
+
+        }
+
+
+        /*
+         * Create enrollment.
+         */
+
+        await supabaseClient
+            .from("enrollments")
+            .insert({
+
+                user_id:
+                    user.id,
+
+                course_id:
+                    Number(course.id),
+
+                progress:
+                    0,
+
+                completed_lessons:
+                    0,
+
+                total_lessons:
+                    Array.isArray(
+                        course.lessonsData
+                    )
+                        ? course.lessonsData.length
+                        : 0
+
+            });
+
+
+        localStorage.setItem(
+            "learnhub_enrolled_" +
+            course.id,
+            "true"
+        );
+
+
+        button.textContent =
+            "✓ Enrolled";
+
+        button.classList.add(
+            "enrolled"
+        );
+
+        button.disabled = false;
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Enrollment error:",
+            error
+        );
+
+
+        localStorage.setItem(
+            "learnhub_enrolled_" +
+            course.id,
+            "true"
+        );
+
+
+        button.textContent =
+            "✓ Enrolled";
+
+        button.classList.add(
+            "enrolled"
+        );
+
+        button.disabled = false;
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>

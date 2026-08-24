@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>LearnHub | Sign Up</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .signup-page {
+            min-height: 100vh;
+            background: #f8fafc;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 40px 20px;
+        }
+
+        .signup-card {
+            width: 100%;
+            max-width: 500px;
+
+            background: #ffffff;
+
+            padding: 40px;
+
+            border-radius: 18px;
+
+            border: 1px solid #e2e8f0;
+
+            box-shadow:
+                0 15px 40px rgba(15, 23, 42, 0.10);
+        }
+
+        .signup-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .signup-logo {
+            width: 65px;
+            height: 65px;
+
+            margin: 0 auto 15px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #dbeafe;
+
+            border-radius: 16px;
+
+            font-size: 32px;
+        }
+
+        .signup-header h1 {
+            margin: 0 0 8px;
+
+            color: #0f172a;
+
+            font-size: 30px;
+        }
+
+        .signup-header p {
+            margin: 0;
+
+            color: #64748b;
+
+            font-size: 14px;
+        }
+
+        .signup-form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .signup-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .signup-group label {
+            color: #334155;
+
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .signup-group input {
+            width: 100%;
+
+            padding: 14px 15px;
+
+            border: 1px solid #cbd5e1;
+
+            border-radius: 9px;
+
+            outline: none;
+
+            font-size: 14px;
+
+            transition: 0.3s;
+        }
+
+        .signup-group input:focus {
+            border-color: #2563eb;
+
+            box-shadow:
+                0 0 0 3px rgba(37, 99, 235, 0.10);
+        }
+
+        .terms-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            color: #64748b;
+
+            font-size: 13px;
+        }
+
+        .terms-box input {
+            accent-color: #2563eb;
+        }
+
+        .signup-submit {
+            width: 100%;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 9px;
+
+            background: #2563eb;
+
+            color: #ffffff;
+
+            font-size: 15px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .signup-submit:hover {
+            background: #1d4ed8;
+
+            transform: translateY(-1px);
+        }
+
+        .signup-submit:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .signup-message {
+            min-height: 20px;
+
+            text-align: center;
+
+            font-size: 14px;
+
+            line-height: 1.5;
+        }
+
+        .signup-footer {
+            margin-top: 25px;
+
+            padding-top: 20px;
+
+            border-top: 1px solid #e2e8f0;
+
+            text-align: center;
+
+            color: #64748b;
+
+            font-size: 14px;
+        }
+
+        .signup-footer a {
+            color: #2563eb;
+
+            font-weight: 600;
+
+            text-decoration: none;
+        }
+
+        .signup-footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+
+            .signup-card {
+                padding: 30px 22px;
+            }
+
+            .signup-header h1 {
+                font-size: 26px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <main class="signup-page">
+
+
+        <div class="signup-card">
+
+
+            <div class="signup-header">
+
+                <div class="signup-logo">
+                    🎓
+                </div>
+
+                <h1>
+                    Create Your Account
+                </h1>
+
+                <p>
+                    Join LearnHub and start your learning journey.
+                </p>
+
+            </div>
+
+
+            <form
+                id="signupForm"
+                class="signup-form"
+            >
+
+
+                <div class="signup-group">
+
+                    <label for="fullName">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="fullName"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="signup-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email address"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="signup-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Create a password"
+                        minlength="6"
+                        required
+                    >
+
+                </div>
+
+
+                <label class="terms-box">
+
+                    <input
+                        type="checkbox"
+                        id="terms"
+                        required
+                    >
+
+                    I agree to the Terms and Conditions.
+
+                </label>
+
+
+                <button
+                    type="submit"
+                    class="signup-submit"
+                    id="signupButton"
+                >
+                    Create Account
+                </button>
+
+
+                <p
+                    id="signupMessage"
+                    class="signup-message"
+                ></p>
+
+
+            </form>
+
+
+            <div class="signup-footer">
+
+                Already have an account?
+
+                <a href="login.html">
+                    Login
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+    </main>
+
+
+    <!-- SUPABASE -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+    ></script>
+
+
+    <!-- YOUR SUPABASE CONFIG -->
+
+    <script src="supabase-config.js"></script>
+
+
+    <script>
+
+        const signupForm =
+            document.getElementById("signupForm");
+
+        const signupButton =
+            document.getElementById("signupButton");
+
+        const message =
+            document.getElementById("signupMessage");
+
+
+        signupForm.addEventListener(
+            "submit",
+            async function(event) {
+
+                event.preventDefault();
+
+
+                const fullName =
+                    document
+                    .getElementById("fullName")
+                    .value
+                    .trim();
+
+
+                const email =
+                    document
+                    .getElementById("email")
+                    .value
+                    .trim();
+
+
+                const password =
+                    document
+                    .getElementById("password")
+                    .value;
+
+
+                message.textContent = "";
+                message.style.color = "";
+
+
+                if (password.length < 6) {
+
+                    message.textContent =
+                        "Password must be at least 6 characters.";
+
+                    message.style.color = "#dc2626";
+
+                    return;
+
+                }
+
+
+                signupButton.disabled = true;
+
+                signupButton.textContent =
+                    "Creating Account...";
+
+
+                try {
+
+                    const {
+                        data,
+                        error
+                    } = await supabaseClient.auth.signUp({
+
+                        email: email,
+
+                        password: password,
+
+                        options: {
+
+                            data: {
+
+                                full_name: fullName
+
+                            }
+
+                        }
+
+                    });
+
+
+                    if (error) {
+
+                        throw error;
+
+                    }
+
+
+                    message.style.color =
+                        "#16a34a";
+
+
+                    if (data.session) {
+
+                        message.textContent =
+                            "Account created successfully! Redirecting...";
+
+
+                        setTimeout(
+                            function() {
+
+                                window.location.href =
+                                    "student-dashboard.html";
+
+                            },
+                            1200
+                        );
+
+                    } else {
+
+                        message.textContent =
+                            "Account created! Please check your Gmail to confirm your email.";
+
+                        signupButton.disabled = false;
+
+                        signupButton.textContent =
+                            "Create Account";
+
+                    }
+
+
+                } catch (error) {
+
+                    console.error(
+                        "Supabase signup error:",
+                        error
+                    );
+
+
+                    message.style.color =
+                        "#dc2626";
+
+
+                    message.textContent =
+                        error.message ||
+                        "Unable to create account.";
+
+                    signupButton.disabled = false;
+
+                    signupButton.textContent =
+                        "Create Account";
+
+                }
+
+            }
+        );
+
+    </script>
+
+
+</body>
+
+</html>

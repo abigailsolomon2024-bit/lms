@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>LearnHub | My Learning</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav class="dashboard-nav">
+
+        <div class="logo">
+            🎓 LearnHub
+        </div>
+
+        <div class="nav-links">
+
+            <a href="student-dashboard.html">
+                Dashboard
+            </a>
+
+            <a href="courses.html">
+                Courses
+            </a>
+
+            <a href="certificate.html">
+                Certificates
+            </a>
+
+            <a href="profile.html">
+                Profile
+            </a>
+
+            <a href="settings.html">
+                Settings
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- MAIN -->
+
+    <main class="learning-container">
+
+        <div class="learning-header">
+
+            <h1>
+                My Learning
+            </h1>
+
+            <p>
+                Continue your courses and keep building your skills.
+            </p>
+
+        </div>
+
+
+        <!-- STATISTICS -->
+
+        <div class="learning-stats">
+
+            <div class="learning-stat">
+
+                <span id="learningCourseCount">
+                    0
+                </span>
+
+                <p>
+                    Enrolled Courses
+                </p>
+
+            </div>
+
+
+            <div class="learning-stat">
+
+                <span id="learningLessonCount">
+                    0
+                </span>
+
+                <p>
+                    Lessons Completed
+                </p>
+
+            </div>
+
+
+            <div class="learning-stat">
+
+                <span id="learningProgress">
+                    0%
+                </span>
+
+                <p>
+                    Overall Progress
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- COURSES -->
+
+        <section class="learning-section">
+
+            <div class="learning-section-title">
+
+                <h2>
+                    Your Courses
+                </h2>
+
+            </div>
+
+
+            <div
+                class="learning-grid"
+                id="learningGrid"
+            ></div>
+
+
+            <div
+                class="learning-empty"
+                id="learningEmpty"
+            >
+
+                <h3>
+                    No enrolled courses
+                </h3>
+
+                <p>
+                    Explore our courses and start learning today.
+                </p>
+
+                <a href="courses.html">
+                    Browse Courses
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="courses-data.js"></script>
+
+    <script src="app.js"></script>
+
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                const student =
+                    getStudent();
+
+
+                /* STATISTICS */
+
+                document.getElementById(
+                    "learningCourseCount"
+                ).textContent =
+                    getEnrolledCourseCount();
+
+
+                document.getElementById(
+                    "learningLessonCount"
+                ).textContent =
+                    getCompletedLessons();
+
+
+                document.getElementById(
+                    "learningProgress"
+                ).textContent =
+                    getOverallProgress() + "%";
+
+
+                /* COURSES */
+
+                const grid =
+                    document.getElementById(
+                        "learningGrid"
+                    );
+
+                const empty =
+                    document.getElementById(
+                        "learningEmpty"
+                    );
+
+
+                if (
+                    student.enrolledCourses.length === 0
+                ) {
+
+                    empty.style.display =
+                        "block";
+
+                    return;
+
+                }
+
+
+                student.enrolledCourses.forEach(
+                    enrolledCourse => {
+
+                        const course =
+                            getCourseById(
+                                enrolledCourse.id
+                            );
+
+
+                        const card =
+                            document.createElement(
+                                "article"
+                            );
+
+
+                        card.className =
+                            "learning-card";
+
+
+                        const image =
+                            course
+                                ? course.image
+                                : "";
+
+
+                        const title =
+                            course
+                                ? course.title
+                                : enrolledCourse.title;
+
+
+                        const lessons =
+                            enrolledCourse.totalLessons ||
+                            0;
+
+
+                        const completed =
+                            enrolledCourse.completedLessons ||
+                            0;
+
+
+                        const progress =
+                            enrolledCourse.progress ||
+                            0;
+
+
+                        card.innerHTML = `
+
+                            ${
+                                image
+                                ? `
+                                <img
+                                    src="${image}"
+                                    alt="${title}"
+                                    class="learning-image"
+                                >
+                                `
+                                : ""
+                            }
+
+
+                            <div class="learning-content">
+
+                                <span class="learning-label">
+                                    Enrolled
+                                </span>
+
+                                <h3>
+                                    ${title}
+                                </h3>
+
+                                <p>
+                                    ${completed}
+                                    of
+                                    ${lessons}
+                                    lessons completed
+                                </p>
+
+
+                                <div class="learning-progress">
+
+                                    <div
+                                        class="learning-progress-fill"
+                                        style="width:${progress}%"
+                                    ></div>
+
+                                </div>
+
+
+                                <div class="learning-bottom">
+
+                                    <strong>
+                                        ${progress}% Complete
+                                    </strong>
+
+
+                                    <a
+                                        href="lesson.html?course=${enrolledCourse.id}"
+                                        class="continue-learning-button"
+                                    >
+                                        Continue Learning
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        `;
+
+
+                        grid.appendChild(card);
+
+                    }
+                );
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>
