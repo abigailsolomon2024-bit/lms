@@ -373,6 +373,16 @@
 <script src="courses-data.js"></script>
 
 
+<!-- SUPABASE -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+<!-- YOUR SUPABASE CONFIG -->
+
+<script src="supabase-config.js"></script>
+
+
 <script>
 
 /* =====================================================
@@ -392,10 +402,15 @@ function getCourseId() {
         params.get("id");
 
 
-    /* If no course was supplied, use Course 1 */
+    /*
+       If certificate.html is opened without
+       a course ID, use Course 1.
+    */
 
     if (!courseId) {
+
         courseId = "1";
+
     }
 
 
@@ -414,7 +429,9 @@ function getCourse(courseId) {
         typeof courses === "undefined" ||
         !Array.isArray(courses)
     ) {
+
         return null;
+
     }
 
 
@@ -431,14 +448,126 @@ function getCourse(courseId) {
 
 
 /* =====================================================
-   GET STUDENT NAME
+   GET CURRENT SUPABASE USER
 ===================================================== */
 
-function getStudentName() {
+async function getCurrentUser() {
+
+    try {
+
+        const {
+            data,
+            error
+        } =
+            await supabaseClient.auth.getUser();
+
+
+        if (error) {
+
+            console.error(
+                "Supabase user error:",
+                error
+            );
+
+            return null;
+
+        }
+
+
+        return data.user || null;
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Could not get current user:",
+            error
+        );
+
+        return null;
+
+    }
+
+}
+
+
+/* =====================================================
+   GET REAL STUDENT NAME
+===================================================== */
+
+async function getStudentName() {
 
     /*
-       First check the same name used by LearnHub's
-       default student.
+       FIRST:
+       Get the person currently logged into
+       the LearnHub Supabase account.
+    */
+
+    const user =
+        await getCurrentUser();
+
+
+    if (user) {
+
+        const metadata =
+            user.user_metadata || {};
+
+
+        /*
+           This is the name entered during signup.
+        */
+
+        if (
+            typeof metadata.full_name === "string" &&
+            metadata.full_name.trim() !== ""
+        ) {
+
+            return metadata.full_name.trim();
+
+        }
+
+
+        /*
+           Backup name field.
+        */
+
+        if (
+            typeof metadata.name === "string" &&
+            metadata.name.trim() !== ""
+        ) {
+
+            return metadata.name.trim();
+
+        }
+
+
+        /*
+           Last backup:
+           Get the name from the email.
+        */
+
+        if (
+            user.email &&
+            user.email.includes("@")
+        ) {
+
+            return user.email
+                .split("@")[0]
+                .replace(/[._-]+/g, " ")
+                .replace(/\b\w/g, function(letter) {
+                    return letter.toUpperCase();
+                });
+
+        }
+
+    }
+
+
+    /*
+       SECOND:
+       Check local storage if Supabase
+       temporarily has no user.
     */
 
     const savedName =
@@ -447,41 +576,59 @@ function getStudentName() {
         );
 
 
-    if (savedName) {
-        return savedName;
+    if (
+        savedName &&
+        savedName.trim() !== ""
+    ) {
+
+        return savedName.trim();
+
     }
 
 
     /*
-       Check other common LearnHub storage names.
+       Check the saved student object.
     */
 
-    const student =
+    const savedStudent =
         localStorage.getItem(
             "learnhub_student"
         );
 
 
-    if (student) {
+    if (savedStudent) {
 
         try {
 
             const data =
-                JSON.parse(student);
+                JSON.parse(savedStudent);
 
 
-            if (data.name) {
-                return data.name;
+            if (
+                data.name &&
+                data.name.trim() !== ""
+            ) {
+
+                return data.name.trim();
+
             }
 
-            if (data.full_name) {
-                return data.full_name;
+
+            if (
+                data.full_name &&
+                data.full_name.trim() !== ""
+            ) {
+
+                return data.full_name.trim();
+
             }
 
-        } catch (error) {
+        }
+
+        catch (error) {
 
             console.log(
-                "Student data could not be read."
+                "Saved student data could not be read."
             );
 
         }
@@ -490,10 +637,12 @@ function getStudentName() {
 
 
     /*
-       Final default name.
+       Final fallback only.
+       Alex Johnson is NOT used as the normal
+       certificate name anymore.
     */
 
-    return "Alex Johnson";
+    return "Student";
 
 }
 
@@ -561,7 +710,7 @@ function showNoCertificate(message) {
    LOAD CERTIFICATE
 ===================================================== */
 
-function loadCertificate() {
+async function loadCertificate() {
 
     const courseId =
         getCourseId();
@@ -572,7 +721,7 @@ function loadCertificate() {
 
 
     /*
-       Make sure course exists.
+       Make sure the course exists.
     */
 
     if (!course) {
@@ -587,13 +736,7 @@ function loadCertificate() {
 
 
     /*
-       THIS IS THE IMPORTANT PART.
-
-       We check the completion record created by
-       lesson.html when Finish Course is clicked.
-
-       We DO NOT check Supabase login.
-       We DO NOT redirect to login.html.
+       Check Finish Course record.
     */
 
     const localFinished =
@@ -604,8 +747,7 @@ function loadCertificate() {
 
 
     /*
-       Also check whether all individual lessons
-       were completed.
+       Check individual lesson completion.
     */
 
     const lessons =
@@ -644,9 +786,9 @@ function loadCertificate() {
 
 
     /*
-       Certificate is available if:
-       1. Finish Course was clicked, OR
-       2. All lessons were completed.
+       Certificate is available when:
+       - Finish Course was clicked, OR
+       - All lessons are completed.
     */
 
     if (
@@ -666,11 +808,11 @@ function loadCertificate() {
 
 
     /* =================================================
-       CERTIFICATE INFORMATION
+       GET ACTUAL STUDENT NAME
     ================================================= */
 
     const studentName =
-        getStudentName();
+        await getStudentName();
 
 
     const certificateId =
